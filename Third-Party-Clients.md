@@ -19,6 +19,6 @@ Shuttle Tracker is free and open source, and we welcome the development of third
 
 These rules are subject to change as we update the API in the future. All clients must be updated in a reasonably timely manner to comply with any changes to the rules. We’ll attempt to provide reasonable notice to third-party developers prior to any significant changes.
 
-We’ll eventually require cryptographic authentication to access most of our API endpoints. We’ll work with third-party developers to ensure that their apps can be properly authenticated. If you ever have any issues with the API, then make sure to file an issue in this GitHub repository.
+We’ll eventually require cryptographic authentication to access most of our API endpoints. We’ll work with third-party developers to ensure that their apps can be properly authenticated. If you ever have any problems with or questions about the API, then make sure to file an issue in this GitHub repository.
 
 Feel free to reuse the code from any of our active repositories in compliance with those repositories’ respective licenses. Note that most of our code is licensed under the GNU Affero General Public License v3.0, which prohibits the redistribution of our code under other licenses. This means that you can’t use our code in apps that you publish on most app stores, including Apple’s App Store as well as the Google Play Store. You can, however, use our code as a reference implementation to guide your own work that you publish in an app store.
