@@ -1,4 +1,4 @@
-Shuttle Tracker is free and open source, and we welcome the development of third-party clients. We provide a comprehensive API that third-party developers can use to build full-featured unofficial clients. You can do almost whatever you want if you host your own server instance, but if you want to use any of our first-party server instances (https://shuttletracker.app, https://staging.shuttletracker.app, or https://shuttles.rpi.edu), then you must follow some basic rules to ensure a good user experience.
+Shuttle Tracker is free and open-source, and we welcome the development of third-party clients. We provide a comprehensive API that third-party developers can use to build full-featured unofficial clients. You can do almost whatever you want if you host your own server instance, but if you want to use any of our first-party server instances (https://shuttletracker.app, https://staging.shuttletracker.app, or https://shuttles.rpi.edu), then you must follow some basic rules to ensure a good user experience.
 
 ## Rules
 1. Client apps on mobile platforms must support crowd-sourcing.  
