@@ -19,4 +19,48 @@
 
 # Sample JSON for Analytics
 
+## iOS
+```
+{
+    "UUID": "35a9c479-98f8-418f-a1c5-1b49b624100d",
+    "dateSent": "2022-02-15",
+    "platform": "iOS",
+    "version": "15.3.1",
+    "settings":{
+       "colorBlindMode":false
+    },
+    "usedBoard": true,
+    "timesBoarded": 3
+}
+```
+
+## Android
+```
+{
+    "UUID":"f7d3b53b-829b-4888-8d12-ad32de71f9c3",
+    "dateSent": "2022-02-15",
+    "platform":"Android",
+    "version":"12.0",
+    "settings":{
+       "colorBlindMode":false
+    },
+    "usedBoard":true,
+    "timesBoarded":3
+ } 
+```
+## Web
+```
+{
+    "UUID":"dbf2798f-c3d7-4b17-8cde-606012a8826e",
+    "dateSent": "2022-02-15",
+    "platform":"Web",
+    "version":"Chrome",
+    "settings":{
+       "colorBlindMode":false,
+       "darkMode":true
+    },
+    "usedBoard":false,
+    "timesBoarded":0
+ }
+```
 
