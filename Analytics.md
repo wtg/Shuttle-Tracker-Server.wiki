@@ -63,4 +63,12 @@
     "timesBoarded":0
  }
 ```
+## Notes
+- UUID will be generated at the client end and should be consistent for each user (it stays the same for the same user).
+- Since Web lacks the board bus feature, all stats regarding that will be false or 0.
+- Date will be according to ISO 8601
+- dateSent is the date the data was recorded. Time is not necessary and should not be sent. 
+- Version on Web will just be the browser. (i.e. Chrome, Firefox, Edge, Opera)(Find a way to standardize this later)
+- usedBoard means that board bus was used at any time (even before a month)
+
 
