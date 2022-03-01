@@ -1,4 +1,4 @@
-# Metadata we would like to track (along with required data for it):
+# Metadata Tracked:
 - **Number of people who opt into/out of analytics**
    - Opt out may be difficult/impossible to implement, but we can get a pretty reliable number for how many people opted into analytics.
    - Upon opting in, each user is given a unidentifiable UUID so we can keep track of their preferences/ data
