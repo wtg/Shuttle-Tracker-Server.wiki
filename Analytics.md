@@ -71,4 +71,39 @@
 - Version on Web will just be the browser. (i.e. Chrome, Firefox, Edge, Opera)(Find a way to standardize this later)
 - usedBoard means that board bus was used at any time (even before a month)
 
+# Analytics: Server-side Handling
+When we get a submission, how do we handle it?
+
+Given the following sample submission:
+```
+{
+    "UUID": "35a9c479-98f8-418f-a1c5-1b49b624100d",
+    "dateSent": "2022-02-15",
+    "platform": "iOS",
+    "version": "15.3.1",
+    "settings":{
+       "colorBlindMode":false
+    },
+    "usedBoard": true,
+    "timesBoarded": 3
+ }
+```
+Check current database for the UUID
+
+If the UUID exists ⇒ Update the entry for that UUID
+Else ⇒ Create new entry for that UUID
+
+Metadata(stats) will be calculated automatically as per "Metadata Tracked" at the end of each month. 
+
+## At the end of each month:
+Record metadata and store somewhere else
+Set everyone’s “timesBoarded” = 0
+If dateSent is older than 6 months, delete the entry from database (to prevent the bloat of inactive users) (We can change time based on need)
+
+^ This should also be handled on the client end, when you send new info and the last date sent was last month or further back, set times boarded to 0 (or 1 if they boarded)
+
+– This is incomplete as of now –
+
+
+
 
