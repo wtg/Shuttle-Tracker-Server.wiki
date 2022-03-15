@@ -27,7 +27,8 @@
     "platform": "iOS",
     "version": "15.3.1",
     "settings":{
-       "colorBlindMode":false
+       "colorBlindMode":false,
+       "darkMode":null
     },
     "usedBoard": true,
     "timesBoarded": 3
@@ -42,7 +43,8 @@
     "platform":"Android",
     "version":"12.0",
     "settings":{
-       "colorBlindMode":false
+       "colorBlindMode":false,
+       "darkMode":null
     },
     "usedBoard":true,
     "timesBoarded":3
@@ -82,7 +84,8 @@ Given the following sample submission:
     "platform": "iOS",
     "version": "15.3.1",
     "settings":{
-       "colorBlindMode":false
+       "colorBlindMode":false,
+       "darkMode":null
     },
     "usedBoard": true,
     "timesBoarded": 3
