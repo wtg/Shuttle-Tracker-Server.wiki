@@ -22,7 +22,7 @@
 ## iOS
 ```
 {
-    "UUID": "35a9c479-98f8-418f-a1c5-1b49b624100d",
+    "userID": "35a9c479-98f8-418f-a1c5-1b49b624100d",
     "dateSent": "2022-02-15",
     "platform": "iOS",
     "version": "15.3.1",
@@ -37,7 +37,7 @@
 ## Android
 ```
 {
-    "UUID":"f7d3b53b-829b-4888-8d12-ad32de71f9c3",
+    "userID":"f7d3b53b-829b-4888-8d12-ad32de71f9c3",
     "dateSent": "2022-02-15",
     "platform":"Android",
     "version":"12.0",
@@ -51,7 +51,7 @@
 ## Web
 ```
 {
-    "UUID":"dbf2798f-c3d7-4b17-8cde-606012a8826e",
+    "userID":"dbf2798f-c3d7-4b17-8cde-606012a8826e",
     "dateSent": "2022-02-15",
     "platform":"Web",
     "version":"Chrome",
@@ -77,7 +77,7 @@ When we get a submission, how do we handle it?
 Given the following sample submission:
 ```
 {
-    "UUID": "35a9c479-98f8-418f-a1c5-1b49b624100d",
+    "userID": "35a9c479-98f8-418f-a1c5-1b49b624100d",
     "dateSent": "2022-02-15",
     "platform": "iOS",
     "version": "15.3.1",
@@ -88,10 +88,10 @@ Given the following sample submission:
     "timesBoarded": 3
  }
 ```
-Check current database for the UUID
+Check current database for the userID
 
-If the UUID exists ⇒ Update the entry for that UUID
-Else ⇒ Create new entry for that UUID
+If the UUID exists ⇒ Update the entry for that userID
+Else ⇒ Create new entry for that userID
 
 Metadata(stats) will be calculated automatically as per "Metadata Tracked" at the end of each month. 
 
