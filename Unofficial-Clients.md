@@ -6,10 +6,9 @@ Shuttle Tracker is free and open-source, and we welcome the development of third
   b. The app must ask the user for the numeric identifier of the specific bus that they boarded before sending any location data to the server.  
   c. The session identifier must be set to a random UUID when the user first taps the button that indicates that they just boarded a bus.  
   d. The session identifier must remain the same across all data submissions until the user taps the button that indicates that they just left a bus.  
-  e. The app must not let the user start crowd-sourcing if they’re not within 20 meters of a stop.  
-  f. The app must send location data at least every 5 seconds in normal usage starting when the user confirms the bus identifier.  
-  g. The app must stop sending location data when the user taps the button that indicates that they just left a bus.  
-  h. The app must continue to send location data in the background, even when it’s not visible on the device's screen.  
+  e. The app must send location data at least every 5 seconds on average in normal usage starting when the user confirms the bus identifier.  
+  f. The app must stop sending location data when the user taps the button that indicates that they just left a bus.  
+  g. The app must continue to send location data in the background, even when it’s not visible on the device’s screen.  
 2. Client apps on non-mobile platforms must **not** support crowd-sourcing.
 3. Client apps must display announcements from the server in a prominent manner.  
   a. The app must respect the schedule type for each announcement.  
