@@ -1,7 +1,8 @@
 Shuttle Tracker (Server)
 Milestones JSON Specification
 
-``
+
+
     {
 	    "short": "milestn"
 	    "name": "Milestone Name"
@@ -9,7 +10,7 @@ Milestones JSON Specification
 	    "count": 0
 	    "goals": [1] 
     }
-``
+
 
 short:
 Shortened version of the milestone’s name used to identify a given milestone and find it in the database.
