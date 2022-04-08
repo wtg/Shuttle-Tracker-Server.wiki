@@ -10,3 +10,6 @@
 * Quality formula:
 `Quality = 1 - (seconds elapsed/5*60)`
 * Clients can choose how to display color, either a gradient as quality decreases, or as strictly red or green.
+
+# For Server: What Will Change
+* When submitting a location to clients, don't average location based on data points, just return the newest data (data with the highest quality)
