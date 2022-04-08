@@ -13,3 +13,4 @@
 
 # For Server: What Will Change
 * When submitting a location to clients, don't average location based on data points, just return the newest data (data with the highest quality)
+* Quality will be updated every 10 seconds
