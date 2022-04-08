@@ -4,8 +4,9 @@
 * Quality is stored in a float from 0.0 to 1.0
 
 # For Clients: What You Need To Know
-* Highest Quality is 1.0
-* After 3 minutes it is red (0.4)
+* Highest Quality is 1.0 (Displayed green 🟩)
+* Low Quality is 0.4, after 3 minutes (Displayed red 🟥)
 * After 5 minutes data is deemed lowest quality (0.0)
 * Quality formula:
 `Quality = 1 - (seconds elapsed/5*60)`
+* Clients can choose how to display color, either a gradient as quality decreases, or as strictly red or green.
