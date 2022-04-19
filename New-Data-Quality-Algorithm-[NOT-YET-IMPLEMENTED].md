@@ -1,5 +1,3 @@
-[See issue](https://github.com/wtg/Shuttle-Tracker-Server/issues/9)
-
 # What's New:
 * Data quality will be determined by time, instead of by source (originally, user data is green and bus GPS data is red)
 * Data source is not a factor at all, as in user data will be treated no differently from bus GPS data
@@ -16,3 +14,4 @@
 # For Server: What Will Change
 * When submitting a location to clients, don't average location based on data points, just return the newest data (data with the highest quality)
 * Quality will be updated every 10 seconds
+* [See issue](https://github.com/wtg/Shuttle-Tracker-Server/issues/9)
