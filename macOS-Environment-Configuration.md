@@ -1,0 +1,1 @@
+1. Open `Package.swift` in Xcode.
