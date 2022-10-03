@@ -77,3 +77,21 @@
 Currently, the server is configured to use the default PostgreSQL database, not the `shuttle_tracker` database that you created while following the above instructions. This could cause issues in the future if we change the database schema, so you might want to edit `configure.swift` to refer to the custom database. Don’t commit the change, though.
 
 Visual Studio Code might complain that your local Shuttle Tracker Server folder is in the Windows filesystem instead of the Ubuntu filesystem, which can cause performance issues. You can relocate the folder to the Ubuntu filesystem if you want to try to improve performance, but then other Windows tools, such as Git GUIs, might not be able to see it.
+
+## Common Errors
+
+If while following the steps above you run into either the `CREATE DATABASE shuttle_tracker;` command hanging or `tar -xvzf [swift-archive]` returning error messages then you may need to update WSL to version 2. Note, this solution only works for windows users.
+
+1. Enable Windows Features.
+    1. Open "Turn windows features on or off" by searching it in windows.
+    2. Enable the following features,
+        - Virtual Machine Platform
+        - Windows Hypervisor Platform/Hyper V
+        - Windows Subsystem for Linux
+    4. Hit ok and restart your computer to finish enabling.
+2. Upgrade from WSL 1 to WSL 2.
+    1. Download and install the WSL kernel update, https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi.
+    2. Open the Windows Command Prompt as administrator.
+    3. Run `wsl -l -v`, this will show you a list of installed linux distributions.
+    4. Run `wsl --set-version [distribution] 2`, where [distribution] is the distribution listed in step 2 that you want to update.
+    5. Run `wsl -l -v` again to verify the wsl version has been updated.
