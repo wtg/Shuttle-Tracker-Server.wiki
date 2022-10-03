@@ -88,7 +88,7 @@ If while following the steps above you run into either the `CREATE DATABASE shut
         - Virtual Machine Platform
         - Windows Hypervisor Platform/Hyper V
         - Windows Subsystem for Linux
-    4. Hit ok and restart your computer to finish enabling.
+    3. Hit ok and restart your computer to finish enabling.
 2. Upgrade from WSL 1 to WSL 2.
     1. Download and install the WSL kernel update, https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi.
     2. Open the Windows Command Prompt as administrator.
@@ -100,16 +100,14 @@ If while following the steps above you run into either the `CREATE DATABASE shut
 
 This step is optional and up to the users preference. It will install pgadmin, a gui tool for managing postgresql servers. You will still need to use linux to open the local postgresql server.
 
-1. Enable Windows Features.
-    1. Open "Turn windows features on or off" by searching it in windows.
-    2. Enable the following features,
-        - Virtual Machine Platform
-        - Windows Hypervisor Platform/Hyper V
-        - Windows Subsystem for Linux
-    4. Hit ok and restart your computer to finish enabling.
-2. Upgrade from WSL 1 to WSL 2.
-    1. Download and install the WSL kernel update, https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi.
-    2. Open the Windows Command Prompt as administrator.
-    3. Run `wsl -l -v`, this will show you a list of installed linux distributions.
-    4. Run `wsl --set-version [distribution] 2`, where [distribution] is the distribution listed in step 2 that you want to update.
-    5. Run `wsl -l -v` again to verify the wsl version has been updated.
+1. Download pgadmin.
+    1. Go to the [Pgadmin download page](https://www.pgadmin.org/download/).
+    2. Select the corresponding distribution, Windows, MacOs, etc.
+    3. Select the newest version to download it, if it takes you to another page select pgadmin4-....exe to download.
+    4. Run the installation exe and follow the directions, select default options if you are unsure.
+2. Setup pgadmin.
+    1. Open ubuntu and run service postgresql start as root.
+    2. Open pgadmin, if it's you're first time it will give the option of a master password to protect your server passwords.
+    3. Click create new server and give it an appropriate name.
+    4. Go to the connection tab and put "localhost" as the hostname/address, make sure postgres is the username and set password to the password you chose when first setting up environment [sql-password], you can now save the server.
+    5. If you haven't already created the database earlier using "CREATE DATABASE shuttle_tracker" you can do the same here by right clicking databases under your server and pressing Create->Database..., name it shuttle_tracker and hit save.
