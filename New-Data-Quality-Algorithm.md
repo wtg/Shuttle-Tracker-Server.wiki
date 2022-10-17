@@ -6,7 +6,7 @@
 ## Clients
 * Highest quality is `1.0` (should be displayed in green 🟩)
 * Low quality is `0.4` after 3 minutes (should be displayed red 🟥)
-* After 5 minutes, data are deemed lowest quality (0.0)
+* After 5 minutes, data are deemed lowest quality (`0.0`)
 * Quality formula: `[Quality] = 1 - ([Seconds Elapsed] / 5 * 60)`
 * Clients can choose how to display color: either as gradient as quality decreases or as strictly red or green
 
