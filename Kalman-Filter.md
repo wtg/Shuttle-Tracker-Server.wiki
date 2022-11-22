@@ -1,0 +1,119 @@
+# What is a Kalman Filter?
+
+A Kalman filter is an optimal estimator - ie infers parameters of interest from
+indirect, inaccurate and uncertain observations. It is recursive so that new
+measurements can be processed as they arrive.
+
+If all noise is Gaussian, the Kalman filter minimises the mean square error of
+the estimated parameters.
+
+For Shuttle Tracker we may use the Kalman Filter to minimize the mean square error of the location data that is received from the client. This is of great interest since the location data contains inaccurate and uncertain observations which we generally refer to as "noise". Using the Kalman filter we may model a shuttle using a state space and subsequently improve tracking performance.
+
+# Understanding the Kalman Filter
+
+The Kalman Filter computations can be broken down into 5 equations that we must calculate.
+
+1. State Extrapolation Equation – predicting or estimating the future state based on the known present estimation.
+
+
+2. Covariance Extrapolation Equation – the measure of uncertainty in our prediction.
+3. State Update Equation – estimating the current state based on the known past estimation and present measurement.
+4. Covariance Update Equation – the measure of uncertainty in our estimation.
+5. Kalman Gain Equation – required for computation of the update equations. The Kalman Gain is a "weighting" parameter for the measurement and the past estimations. It defines the weight of the past estimation and the weight of the measurement in estimating the current state.
+
+Note that each of these equations may be represented in matrix notation which allows for faster computation run time which is of importance when modeling real-time systems. Therefore our first step will be to understand how we may break down each equation and convert it to its respective matrix representation.
+
+Further note that this page is intended to be guide for implementing the Kalman Filter for Shuttle Tracker. The reader may wish to refer to the external resources link to get a better understanding of the underlying math for the Kalman Filter and how we reach the above 5 equations. Past this point this guide will assume the general forms of the provided equations hold true and we will leave it to the reader as an exercise to prove the general forms if they wish to do so.
+
+## 1. State Extrapolation Equation – predicting or estimating the future state based on the known present estimation.
+
+The general form of the State Extrapolation Equation is given as:
+
+$$
+\hat{x_{n+1,n}} = F\hat{x_{n,n}}+Gu_n+w_n
+$$
+Where:
+* $\hat{x_{n+1,n}}$ is a predicted system state vector at time step $n+1$
+* $x_{n,n} is an estimated system state vector at time step $n
+* $u_n$ is a control variable
+* $w_n$ is the process noise
+* $F$ is the state transition matrix
+* $G$ is the control matrix
+
+In the case of Shuttle Tracker there is no control input. Therefore we may simplify the general equation to our specific case as follows:
+
+$$
+\hat{x_{n+1,n}} = F\hat{x_{n,n}}
+$$
+
+Therefore let us do the following. First we will assign the system state, $s_n=$\hat{x_{n,n}}$, to represent the state of a shuttle on the X-Y plane where X will refer to longitude and Y will refer to latitude. Now let us assume that our system will assume constant acceleration over a time interval. This will allow us to use the basic Kinematic equations to model a step in our state from $n$ to $n+1$.
+
+$$
+s_n = \begin {bmatrix} 
+x_{n} \\ 
+\dot{x_{n}} \\ 
+\ddot{x_{n}} \\
+y_{n} \\ 
+\dot{y_{n}} \\ 
+\ddot{y_{n}} 
+\end{bmatrix}
+$$
+
+Note the following explanation of the system state matrix:
+
+* $x_{n}$ and $y_{}$ **inside** the matrix respectively refers to **longitude** and **latitude**.
+* $\dot{x_{n}}$ and $\dot{y_{n}}$ **inside** the matrix respectively refers to the **velocity** along the X-axis or along the **longitude**, and the **velocity** along the Y-axis or along the **latitude**.
+* $\ddot{x_{n}}$ and $\ddot{y_{n}}$ **inside** the matrix respectively refers to the **acceleration** along the X-axis or along the **longitude**, and the **acceleration** along the Y-axis or along the **latitude**.
+
+Now remember that we assume our system will be under **constant acceleration** during a given time interval. This allows to use the following Kinematic equations:
+
+$$ \begin {aligned}
+x_{n+1} &= x_{n} + v_{n}\Delta t+\frac{1}{2}a\Delta t^2 \\
+v_{n+1} &= v_{n} + a\Delta T \\
+a_{n+1} &= a_{n}
+\end {aligned}
+$$
+
+Therefore our system at state $s_{n+1}$ is equivalently represented as:
+
+$$
+s_{n+1} = \begin {bmatrix} 
+x_{n} + \dot{x_{n}}\Delta T + \frac{1}{2}\ddot{x_n}\Delta t^2\\ 
+\dot{x_{n}} + \ddot{x_n}\Delta t \\ 
+\ddot{x_{n}} \\
+y_{n} + \dot{y_{n}}\Delta T + \frac{1}{2}\ddot{y_n}\Delta t^2\\ 
+\dot{y_{n}} + \ddot{y_n}\Delta t \\ 
+\ddot{y_{n}} 
+\end{bmatrix}
+$$
+
+Therefore we can rewrite the above to get the following matrix form:
+
+$$
+s_{n+1} = Fs_{n}\begin {bmatrix} 
+x_{n+1} \\ 
+\dot{x_{n+1}} \\ 
+\ddot{x_{n+1}} \\
+y_{n+1} \\ 
+\dot{y_{n+1}} \\ 
+\ddot{y_{n+1}} 
+\end{bmatrix} = \begin {bmatrix}
+1 & \Delta t & 0.5\Delta t^2 & 0 & 0 & 0 \\
+0 & 1 & \Delta t & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & \Delta t & 0.5\Delta t^2 \\
+0 & 0 & 0 & 0 & 1 & \Delta t \\
+0 & 0 & 0 & 0 & 0 & 1\\
+\end {bmatrix} \begin{bmatrix}
+x_{n} \\ 
+\dot{x_{n}} \\ 
+\ddot{x_{n}} \\
+y_{n} \\ 
+\dot{y_{n}} \\ 
+\ddot{y_{n}} 
+\end{bmatrix}
+$$
+
+## 2. Covariance Extrapolation Equation – the measure of uncertainty in our prediction.
+
+
