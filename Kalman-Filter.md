@@ -29,11 +29,12 @@ Further note that this page is intended to be guide for implementing the Kalman 
 
 The general form of the State Extrapolation Equation is given as:
 
-$$
-\hat{x_{n+1,n}} = F\hat{x_{n,n}}+Gu_n+w_n
-$$
+```math
+\hat{x}_{n+1,n} = F\hat{x}_{n,n}+Gu_n+w_n
+```
+
 Where:
-* $\hat{x_{n+1,n}}$ is a predicted system state vector at time step $n+1$
+* $\hat{x}_{n+1,n}$ is a predicted system state vector at time step $n+1$
 * $x_{n,n} is an estimated system state vector at time step $n
 * $u_n$ is a control variable
 * $w_n$ is the process noise
@@ -41,10 +42,6 @@ Where:
 * $G$ is the control matrix
 
 In the case of Shuttle Tracker there is no control input. Therefore we may simplify the general equation to our specific case as follows:
-
-$$
-\hat{x_{n+1,n}} = F\hat{x_{n,n}}
-$$
 
 Therefore let us do the following. First we will assign the system state, $s_n=$\hat{x_{n,n}}$, to represent the state of a shuttle on the X-Y plane where X will refer to longitude and Y will refer to latitude. Now let us assume that our system will assume constant acceleration over a time interval. This will allow us to use the basic Kinematic equations to model a step in our state from $n$ to $n+1$.
 
