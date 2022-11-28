@@ -8,18 +8,16 @@ Note that hosting your own server instance does **not** exempt you from these ru
   b. The app must ask the user for the numeric identifier of the specific bus that they boarded before sending any location data to the server.  
   c. The session identifier must be set to a random UUID when the user first taps the button that indicates that they just boarded a bus.  
   d. The session identifier must remain the same across all data submissions until the user taps the button that indicates that they just left a bus.  
-  e. The app must send location data at least every 5 seconds on average in normal usage starting when the user confirms the bus identifier.  
+  e. The app must send location data at least every 5 seconds on average in normal usage, starting when the user confirms the bus identifier.  
   f. The app must stop sending location data when the user taps the button that indicates that they just left a bus.  
   g. The app must continue to send location data in the background, even when it’s not visible on the device’s screen.
 2. Client apps on non-mobile platforms must **not** support crowd-sourcing.
 3. Client apps must display announcements from the server in a prominent manner.  
   a. The app must respect the schedule type for each announcement.  
   b. The app must respect the start and end times for each announcement, where applicable.
-4. Client apps must contribute to Community Milestones, where applicable.  
-  a. The app must show a detailed list of all current milestones, with visual progress bars indicating the community’s progress towards the current stage of each milestone.  
-  b. The app must send a request to the server to increment a milestone whenever its incrementation criterium is met.
-5. All clients must include prominent, direct links to the official Shuttle Tracker apps.
-6. All clients must clearly indicate that they’re unofficial and not endorsed by the Shuttle Tracker project.
+4. All clients must include prominent, direct links to the official Shuttle Tracker apps.  
+  a. The easiest way to do this is to link to https://shuttletracker.app.
+5. All clients must clearly indicate that they’re unofficial and not endorsed by the Shuttle Tracker project.
 
 These rules are subject to change as we update the API in the future. All clients must be updated in a reasonably timely manner to comply with any changes to the rules. We’ll attempt to provide reasonable notice to third-party developers prior to any significant changes. If you ever have any problems with or questions about the API, then make sure to file an issue in this GitHub repository.
 
