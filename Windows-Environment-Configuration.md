@@ -1,8 +1,8 @@
 1. Install Ubuntu in the Windows Subsystem for Linux (WSL).
     1. Install Ubuntu from the Microsoft Store.
         - The latest version of the “main” Ubuntu store listing should be 22.04. If it isn’t, then use the dedicated 22.04 LTS store listing.
-    3. Open the newly installed Ubuntu app.
-    4. Complete the guided Ubuntu set-up process.
+    2. Open the newly installed Ubuntu app.
+    3. Complete the guided Ubuntu set-up process.
 2. Download and unpack Swift.
     1. Go to the [Swift download page](https://www.swift.org/download/).
     2. Copy the download link for Swift 5.7 for Ubuntu 22.04 on your processor architecture (either `x86_64` or `aarch64`).
@@ -10,9 +10,9 @@
     4. Run `apt-get install binutils gh git gnupg2 libc6-dev libcurl4 libedit2 libgcc-9-dev libpython2.7 libsqlite3-dev libsqlite3-0 libstdc++-9-dev libxml2 libz3-dev pkg-config postgresql tzdata uuid-dev wget zlib1g-dev`
     5. Run `cd ~/`.
     6. Run `wget [swift-link]`, where `[swift-link]` is the link that you copied in step 2.ii.
-    7. Run `tar -xvzf [swift-archive]`, where `[swift-archive]` is the path to the archive file that you dowloaded in step 8.
+    7. Run `tar -xvzf [swift-archive]`, where `[swift-archive]` is the path to the archive file that you dowloaded in step 2.vi.
     8. Run `rm [swift-archive]` to remove the downloaded archive file.
-    9. Run `mv [swift-directory] swift`, where `[swift-directory]` is the Swift directory that was created in step 5.
+    9. Run `mv [swift-directory] swift`, where `[swift-directory]` is the Swift directory that was created in step 2.vii.
         - `[swift-directory]` should be the same as `[swift-archive]`, minus the `.tar.gz` suffix.
     10. Run `echo 'export PATH="$PATH":/root/swift/usr/bin' >> ~/.bashrc`.
     11. Close the Ubuntu terminal.
@@ -78,36 +78,42 @@ Currently, the server is configured to use the default PostgreSQL database, not 
 
 Visual Studio Code might complain that your local Shuttle Tracker Server folder is in the Windows filesystem instead of the Ubuntu filesystem, which can cause performance issues. You can relocate the folder to the Ubuntu filesystem if you want to try to improve performance, but then other Windows tools, such as Git GUIs, might not be able to see it.
 
-## Common Errors
-
-If while following the steps above you run into either the `CREATE DATABASE shuttle_tracker;` command hanging or `tar -xvzf [swift-archive]` returning error messages then you may need to update WSL to version 2. Note, this solution only works for windows users.
+## Common Issues
+If, while following the steps above, you run into either the `CREATE DATABASE shuttle_tracker;` command hanging or `tar -xvzf [swift-archive]` returning error messages, then you might need to update WSL to version 2. (This solution only works for Windows users.)
 
 1. Enable Windows Features.
-    1. Open "Turn windows features on or off" by searching it in windows.
-    2. Enable the following features,
-        - Virtual Machine Platform
-        - Windows Hypervisor Platform/Hyper V
-        - Windows Subsystem for Linux
-    3. Hit ok and restart your computer to finish enabling.
+    1. Open “Turn windows features on or off” by searching for it in the Start menu.
+    2. Enable the following features:
+        - “Virtual Machine Platform”
+        - “Windows Hypervisor Platform/Hyper V”
+        - “Windows Subsystem for Linux”
+    3. Select “OK” and restart your computer.
 2. Upgrade from WSL 1 to WSL 2.
-    1. Download and install the WSL kernel update, https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi.
+    1. Download and install the WSL kernel update: https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi
     2. Open the Windows Command Prompt as administrator.
-    3. Run `wsl -l -v`, this will show you a list of installed linux distributions.
-    4. Run `wsl --set-version [distribution] 2`, where [distribution] is the distribution listed in step 2 that you want to update.
-    5. Run `wsl -l -v` again to verify the wsl version has been updated.
+    3. Run `wsl -l -v`.
+        - This will show you a list of installed Linux distributions.
+    4. Run `wsl --set-version [distribution] 2`, where [distribution] is the distribution listed in step 2.iii that you want to update.
+    5. Run `wsl -l -v` again to verify that the WSL version has been updated.
 
-## Setting up postgresql gui (pgadmin)
+## Setting Up pgAdmin
+This section is optional. It will install pgAdmin, a GUI tool for managing PostgreSQL servers. You will still need to use WSL to start the local PostgreSQL server.
 
-This step is optional and up to the users preference. It will install pgadmin, a gui tool for managing postgresql servers. You will still need to use linux to open the local postgresql server.
-
-1. Download pgadmin.
-    1. Go to the [Pgadmin download page](https://www.pgadmin.org/download/).
-    2. Select the corresponding distribution, Windows, MacOs, etc.
-    3. Select the newest version to download it, if it takes you to another page select pgadmin4-....exe to download.
-    4. Run the installation exe and follow the directions, select default options if you are unsure.
-2. Setup pgadmin.
-    1. Open ubuntu and run service postgresql start as root.
-    2. Open pgadmin, if it's you're first time it will give the option of a master password to protect your server passwords.
-    3. Click create new server and give it an appropriate name.
-    4. Go to the connection tab and put "localhost" as the hostname/address, make sure postgres is the username and set password to the password you chose when first setting up environment [sql-password], you can now save the server.
-    5. If you haven't already created the database earlier using "CREATE DATABASE shuttle_tracker" you can do the same here by right clicking databases under your server and pressing Create->Database..., name it shuttle_tracker and hit save.
+1. Download pgAdmin.
+    1. Go to the [pgAdmin download page](https://www.pgadmin.org/download/).
+    2. Select the relevant distribution (Windows).
+    3. Select the newest version to download it.
+        - If it takes you to another page, then select `pgadmin4-….exe` to download.
+    4. Run the installer and follow the directions, selecting default options if you’re unsure.
+2. Set up pgAdmin.
+    1. Open Ubuntu and run `service postgresql start` as root.
+    2. Open pgAdmin
+        - If it’s your first time opening pgAdmin, then it will ask that you set a master password to protect your server passwords.
+    3. Create the new server and give it an appropriate name.
+    4. Go to the connection tab and put `localhost` as the hostname/address, making sure that `postgres` is the username and that the password is set to the password that you chose when first setting up environment (“[sql-password]”).
+    5. Save the server.
+    6. If you haven’t already created the database using `CREATE DATABASE shuttle_tracker;`, then you can do the same here.
+        1. Right-click “Databases” under your server
+        2. Select “Create” and then “Database…”.
+        3. Name it `shuttle_tracker`.
+        4. Select “Save”.
