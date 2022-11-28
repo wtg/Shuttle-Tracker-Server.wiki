@@ -9,7 +9,7 @@
     3. Open an Ubuntu terminal as `root`.
     4. Run `apt-get install binutils gh git gnupg2 libc6-dev libcurl4 libedit2 libgcc-9-dev libpython2.7 libsqlite3-dev libsqlite3-0 libstdc++-9-dev libxml2 libz3-dev pkg-config postgresql tzdata uuid-dev wget zlib1g-dev`
     5. Run `cd ~/`.
-    6. Run `wget [swift-link]`, where `[swift-link]` is the link that you copied in step 6.
+    6. Run `wget [swift-link]`, where `[swift-link]` is the link that you copied in step 2.ii.
     7. Run `tar -xvzf [swift-archive]`, where `[swift-archive]` is the path to the archive file that you dowloaded in step 8.
     8. Run `rm [swift-archive]` to remove the downloaded archive file.
     9. Run `mv [swift-directory] swift`, where `[swift-directory]` is the Swift directory that was created in step 5.
