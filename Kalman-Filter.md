@@ -48,7 +48,7 @@ In the case of Shuttle Tracker there is no control input. Therefore we may simpl
 \hat{x}_{n+1,n} = F\hat{x}_{n,n}
 ```
 
-Therefore let us do the following. First we will assign the system state, $s_n=$\hat{x_{n,n}}$, to represent the state of a shuttle on the X-Y plane where X will refer to longitude and Y will refer to latitude. Now let us assume that our system will assume constant acceleration over a time interval. This will allow us to use the basic Kinematic equations to model a step in our state from $n$ to $n+1$.
+Therefore let us do the following. First we will assign the system state, $s_n = \hat{x}_{n,n}$ to represent the state of a shuttle on the X-Y plane where X will refer to longitude and Y will refer to latitude. Now let us assume that our system will assume constant acceleration over a time interval. This will allow us to use the basic Kinematic equations to model a step in our state from $n$ to $n+1$.
 
 $$
 s_n = \begin {bmatrix} 
