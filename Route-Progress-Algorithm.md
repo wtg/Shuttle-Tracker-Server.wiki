@@ -33,9 +33,9 @@ For illustration purposes only, here is a diagram which outlines some of these k
      - Note that there might be the same distance to the bus location in the case of overlapping routes. In such an edge case we will return the first route segment.
  
 ## 2. Find the distance along the current route that the bus has traveled from the first rtept to the current bus location
-  1) Determine the nearest "vertex" to the current bus location. For convenience let us call it 'b'
+  1) Determine the nearest "vertex" to the current bus location. For convenience let us call it rtept 'b'
   2) Continuously sum the polyline distances from one rtpet to the next until we reach 'b'
-  3) At rtept_v consider 3 possibles cases in order to get the accurate distance travled
+  3) At rtept 'b' consider 3 possibles cases in order to get the accurate distance travled
      - 3 Cases:
 ```
 // If the current rtept is the nearest rtept, determine if the reported bus location is to the left or right of the nearest rtept
@@ -59,7 +59,7 @@ For illustration purposes only, here is a diagram which outlines some of these k
 Case 1) 
 ```
 // Assume the following polyline (for case 1):
-// Goal: Determine if x=x1 or if x=x2
+// Goal: Given the current bus location, x, determine if x=x1 or if x=x2
 //
 // |--x1--|--x2--| 
 // a      b      c
@@ -70,7 +70,7 @@ Case 1)
 Case 2)
 ```
 // Assume the following polyline (for case 2):
-// Goal: Determine if x=x1 or if x=x2
+// Goal: Given the current bus location, x, determine if x=x1 or if x=x2
 //
 // |--x1--|--x2-------| 
 // a      b           c
@@ -85,7 +85,7 @@ Case 2)
 Case 3)
 ```
 // Assume the following polyline (for case 3):
-// Goal: Determine if x=x1 or if x=x2
+// Goal: Given the current bus location, x, determine if x=x1 or if x=x2
 //
 // |-------x1--|--x2--| 
 // a           b      c
@@ -96,4 +96,76 @@ Case 3)
 // delta1 < delta2 --> d(a,b) - d(c,x) < d(a,b) - d(b,c) --> -d(c,x) < -d(b,c) --> d(c,x) > d(b,c)
 // if delta1 < delta2 then d(c,x) > d(b,c) then x = x1 which implies the bus has just passed rtept 'a' and that we must sum the remaining distance from 'a' to x==x1
 // Otherwise x == x2 which implies the bus has just passed rtept 'b' and that we must sum the remaining distance from 'b' to x==x2
+```
+  4) Now we must note that as of 12/08/2022 each route is currently represented as a list of rtepts where the final rtept in the list is not the starting rtept in the list.
+     - This means, for example, that if a bus starts at the rtept which represents "the Union", the final rtept in the list is **NOT** "the Union" but instead a coordinate point that is along the way **back** to "the Union"
+     - Therefore we must determine whether the bus is traveling **back** to the Union or **away** from the union to get an accurate distance of how far the bus has actually traveled.
+       - Therefore we will ** several key assumptions**
+         - 1) The bus has **at least two** locations points. One location point must be the **current bus location**. The second location point must be the **previous bus location** before the current bus location **AND** the two bus locations **cannot be the same**.
+         - 2) The list of rtepts is the order the bus will begin traversing the route.
+     - Our algorithm will look as follows:
+```
+// Find the nearest vertex to the current bus location and call it nearestRTEPT
+// Find the neraest vertex to the previous bus location and call it oldestPassedRTEPT
+//
+// Find the index of nearestRTEPT in the LineString of rtepts for the current route and call it currentRTEPTIndex
+// Find the index of oldestPassedRTEPT in the LineString of rtepts for the current route and call it previousRTEPTIndex
+//
+// There are 3 cases: 1) currentRTEPTIndex == previousRTEPTIndex
+//                    2) currentRTEPTIndex < previousRTEPTIndex
+//                    3) currentRTEPTIndex > previousRTEPTIndex
+```
+Case 1)
+```
+// There is not enough information to determine which direction the bus is going. Therefore we cannot make any determinations about the distance the bus has actually traveled
+```
+Case 2)
+```
+// Since the index of the rtept for the current bus location is earlier than the index of the rtept for the previous bus location we may conclude the bus is traveling back to the start of the route
+// 
+// Therefore the intuition for calculating the distance the bus has traveled is as follows:
+// 1) Sum the entire distance of the route from rtept_n to rtept_n+1
+// 2) At the nearest vertex we have the following polyline:
+//
+// |--x1--|--x2--| 
+// a      b      c
+// <-------------- (Note this is the direction the bus is traveling in this instance)
+//
+//  Our goal will be to determine if x=x1 or if x=x2. It is important to note here that we will be iterating from a, to b, to c when we enumerate over the rtepts of the route.
+//
+// Case 1) x = x1
+// We will have already enumerated over rtept a, and are now at rtept b
+// At rtept b we will add distance(b,x1) because that is the distance the bus has traveled from rtept 'b' to its current location, x1, while enroute to rtept 'a'
+//
+// Case 2) x = x2
+// We will have already enumerated over rtept a, and are now at rtept b
+// At rtept b we will add distance(c,x2) because that is the distance the bus has traveled from rtept 'c' to its current location, x2, while enroute to rtept 'b'
+//
+// Therefore at the nearest vertex we will make the following optimization to avoid iterating over the route twice:
+//
+// Assume we have the following polyline:
+// |--...-x1--|--x2-...--| (The ellipses represent that we may have polyline Case1, Case2, or Case3 from (3) since there is an arbitrarily long distance from 'a' to 'x1' and 'x2' to 'c') 
+// a          b          c
+// <---------------------- (Note this is the direction the bus is traveling in this instance)
+//
+// If the direction is reversed then the bus has completed the route and is coming back to the first rtept
+// Therefore there are 2 cases:
+//      1) The bus is before the nearest rtept, 'b', and 'x' is 'x1'
+//      2) The bus is after the nearest rtept, 'b', and 'x' is 'x2'
+//
+//  Case 1)
+//    distanceAlongRoute += dist(a,b) // We must sum the distance the bus took to complete the entire route which includes the rte segment, 'a' to 'b'
+//    distanceAlongRoute += dist(b,'x1') // The distance the bus has traveled on its way back from the completion of the route which is 'b' to 'x1'
+//
+//  Case 2)
+//    distanceAlongRoute += dist(b,c) // We must sum the distance the bus took to complete the entire route which includes this rte segment, 'b' to 'c'
+//    distanceAlongRoute += dist(c,'x2') // The distance the bus has traveled on its way back from the completion of the route which is 'c' to 'x2'
+//
+// After adding this distance continue enumerating the remaining rtepts and summing the remaining distances from rtept_n to rtpet_n+1
+```
+Case 3)
+```
+// Since the index of the rtept for the current bus location is later than the index of the rtept for the previous bus location we may conclude the bus has just started traveling away from the start of the route
+//
+// Therefore we will simply follow (3) with no changes needed to get the progress of the bus along the route
 ```
