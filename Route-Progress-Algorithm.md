@@ -1,6 +1,20 @@
-# **Updated: As of 12/2/2022**
+# **Updated: As of 12/08/2022**
 
 This is incomplete, but it’s the basic framework for determining a bus’s progress along a route. The calculation is performed with the assumption that the bus is near a valid route at all times:
+
+The current issue lays in the fact that the bus location aggregation algorithm is not an accurate assessment of the actual location of the bus. Therefore the bus fails the check for determining whether the bus is within an acceptable distance of one of the possible routes.
+
+The current implementation of the algorithm thus depends on tweaking the variable **isOnRouteThreshold** within **Utilities.Swift**
+```
+	static let isOnRouteThreshold: Double = 5
+```
+Making this variable greater relaxes the bounds we set on the accuracy of the bus location data and is therefore more prone to giving incorrect results due to noise.
+
+Making this variable smaller makes the bounds we set on the accuracy of the bus location data more strict and is therefore more prone to causing the algorithm to end early and return nothing after detecting the bus is not close enough to one of the possible routes.
+
+Therefore, there is a trade-off. However, one possible solution to improve the accuracy of the bus location data while providing strict checks to avoid incorporating buses too far from any given route is to implement the [Kalman Filter](https://github.com/wtg/Shuttle-Tracker-Server/wiki/Kalman-Filter) for optimally estimating the location of the bus and reducing noise.
+
+Note that as of 12/08/2022 the Kalman Filter is not yet implemented while the algorithm below has already been completed.
 
 ## 1. Find the route closest to the bus
   1) Iterate over all routes from route_1, route_2, ... route_n. (As of 12/6/2022 there are only two routes: West Route, North Route).
