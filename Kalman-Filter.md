@@ -48,7 +48,7 @@ In the case of Shuttle Tracker there is no control input. Therefore we may simpl
 \hat{x}_{n+1,n} = F\hat{x}_{n,n}
 ```
 
-Therefore let us do the following. First we will assign the system state, $s_n = \hat{x}_{n,n}$ to represent the state of a shuttle on the X-Y plane where X will refer to longitude and Y will refer to latitude. Now let us assume that our system will assume constant acceleration over a time interval. This will allow us to use the basic Kinematic equations to model a step in our state from $n$ to $n+1$.
+Therefore let us do the following. First we will assign the system state, $s_n = x$, to represent the state of a shuttle on the X-Y plane where X will refer to longitude and Y will refer to latitude. Now let us assume that our system will assume constant acceleration over a time interval. This will allow us to use the basic Kinematic equations to model a step in our state from $n$ to $n+1$.
 
 $$
 s_n = \begin {bmatrix} 
@@ -92,7 +92,7 @@ $$
 Therefore we can rewrite the above to get the following matrix form:
 
 $$
-s_{n+1} = Fs_{n}\begin {bmatrix} 
+s_{n+1} = Fs_{n} ==> \begin {bmatrix} 
 x_{n+1} \\ 
 \dot{x_{n+1}} \\ 
 \ddot{x_{n+1}} \\
@@ -105,7 +105,7 @@ y_{n+1} \\
 0 & 0 & 1 & 0 & 0 & 0 \\
 0 & 0 & 0 & 1 & \Delta t & 0.5\Delta t^2 \\
 0 & 0 & 0 & 0 & 1 & \Delta t \\
-0 & 0 & 0 & 0 & 0 & 1\\
+0 & 0 & 0 & 0 & 0 & 1
 \end {bmatrix} \begin{bmatrix}
 x_{n} \\ 
 \dot{x_{n}} \\ 
@@ -115,6 +115,19 @@ y_{n} \\
 \ddot{y_{n}} 
 \end{bmatrix}
 $$
+
+This gives us our final matrix F represented as:
+
+```math
+F = \begin {bmatrix}
+1 & \Delta t & 0.5\Delta t^2 & 0 & 0 & 0 \\
+0 & 1 & \Delta t & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & \Delta t & 0.5\Delta t^2 \\
+0 & 0 & 0 & 0 & 1 & \Delta t \\
+0 & 0 & 0 & 0 & 0 & 1
+\end {bmatrix}
+```
 
 ## 2. Covariance Extrapolation Equation – the measure of uncertainty in our prediction.
 
@@ -129,3 +142,43 @@ Where:
 * $F$ is the state transition matrix
 * $Q$ is the process noise matrix
 
+By definition of the covariance matrix we have:
+```math
+P = \begin {bmatrix} 
+p_x & p_{x\dot{x}} & p_{x\ddot{x}} & p_{xy} & p_{x\dot{y}} & p_{x\ddot{y}} \\
+p_{\dot{x}x} & p_{\dot{x}} & p_{\dot{x}\ddot{x}} & p_{\dot{x}y} & p_{\dot{x}\dot{y}} & p_{\dot{x}\ddot{y}} \\
+p_{\ddot{x}x} & p_{\ddot{x}\dot{x}} & p_{\ddot{x}} & p_{\ddot{x}y} & p_{\ddot{x}\dot{y}} & p_{\ddot{x}\ddot{y}} \\
+p_{yx} & p_{y\dot{x}} & p_{y\ddot{x}} & p_{y} & p_{y\dot{y}} & p_{y\ddot{y}} \\
+p_{\dot{y}x} & p_{\dot{y}\dot{x}} & p_{\dot{y}\ddot{x}} & p_{\dot{y}y} & p_{\dot{y}} & p_{\dot{y}\ddot{y}} \\
+p_{\ddot{y}x} & p_{\ddot{y}\dot{x}} & p_{\ddot{y}\ddot{x}} & p_{\ddot{y}y} & p_{\ddot{y}\dot{y}} & p_{\ddot{y}}
+\end {bmatrix}
+```
+
+Now, remember that along the main diagonal of a covariance matrix we have Cov(A,A) which is equivalent to the variance. Therefore the elements along the main diagonal of our covariance matrix, P, are the variances of the estimation given by:
+- $p_x$ is the variance of the **longitude** coordinate position estimation
+- $p_\dot{x}$ is the variance of the **longitude** coordinate velocity estimation
+- $p_\ddot{x}$ is the variance of the **longitude** coordinate acceleration estimation
+- $p_y$ is the variance of the **latitude** coordinate position estimation
+- $p_\dot{y}$ is the variance of the **latitude** coordinate velocity estimation
+- $p_\ddot{y}$ is the variance of the **latitude** coordinate acceleration estimation
+
+We will now make one more assumption which is that the estimation errors in **$longitude$**, and **$latitude$** are not correlated so that the covariance between these terms can be set to zero. 
+
+This gives us our final matrix P represented as:
+
+```math
+P = \begin {bmatrix} 
+p_x & p_{x\dot{x}} & p_{x\ddot{x}} & 0 & 0 & 0 \\
+p_{\dot{x}x} & p_{\dot{x}} & p_{\dot{x}\ddot{x}} & 0 & 0 & 0 \\
+p_{\ddot{x}x} & p_{\ddot{x}\dot{x}} & p_{\ddot{x}} & 0 & 0 & 0 \\
+0 & 0 & 0 & p_{y} & p_{y\dot{y}} & p_{y\ddot{y}} \\
+0 & 0 & 0 & p_{\dot{y}y} & p_{\dot{y}} & p_{\dot{y}\ddot{y}} \\
+0 & 0 & 0 & p_{\ddot{y}y} & p_{\ddot{y}\dot{y}} & p_{\ddot{y}}
+\end {bmatrix}
+```
+
+## 3. State Update Equation – estimating the current state based on the known past estimation and present measurement.
+
+
+### Links to External Resources:
+[Understanding the Covariance Matrix](https://www.youtube.com/watch?v=152tSYtiQbw).
