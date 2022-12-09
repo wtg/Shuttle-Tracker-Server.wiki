@@ -162,7 +162,7 @@ Now, remember that along the main diagonal of a covariance matrix we have Cov(A,
 - $p_\dot{y}$ is the variance of the **latitude** coordinate velocity estimation
 - $p_\ddot{y}$ is the variance of the **latitude** coordinate acceleration estimation
 
-We will now make one more assumption which is that the estimation errors in **$longitude$**, and **$latitude$** are not correlated so that the covariance between these terms can be set to zero. 
+We will now make one more assumption which is that the estimation errors in **longitude**, and **latitude** are not correlated so that the covariance between these terms can be set to zero. 
 
 This gives us our final matrix P represented as:
 
@@ -177,8 +177,46 @@ p_{\ddot{x}x} & p_{\ddot{x}\dot{x}} & p_{\ddot{x}} & 0 & 0 & 0 \\
 \end {bmatrix}
 ```
 
-## 3. State Update Equation – estimating the current state based on the known past estimation and present measurement.
+At this point we have , **$F$**, and **$P$**. Therefore we will now find **$Q$**, the process noise matrix.
 
+This matrix Q, is also a Covariance Matrix.
+
+We will assume a discrete noise model for Q which implies that the noise is different at each time sample but is constant between time samples.
+
+Therefore our process noise matrix for our two-dimensional model will be represented as:
+
+```math
+Q = \begin {bmatrix} 
+\sigma^2_x & \sigma^2_{x\dot{x}} & \sigma^2_{x\ddot{x}} & \sigma^2_{xy} & \sigma^2_{x\dot{y}} & \sigma^2_{x\ddot{y}} \\
+\sigma^2_{\dot{x}x} & \sigma^2_{\dot{x}} & \sigma^2_{\dot{x}\ddot{x}} & \sigma^2_{\dot{x}y} & \sigma^2_{\dot{x}\dot{y}} & \sigma^2_{\dot{x}\ddot{y}} \\
+\sigma^2_{\ddot{x}x} & \sigma^2_{\ddot{x}\dot{x}} & \sigma^2_{\ddot{x}} & \sigma^2_{\ddot{x}y} & \sigma^2_{\ddot{x}\dot{y}} & \sigma^2_{\ddot{x}\ddot{y}} \\
+\sigma^2_{yx} & \sigma^2_{y\dot{x}} & \sigma^2_{y\ddot{x}} & \sigma^2_{y} & \sigma^2_{y\dot{y}} & \sigma^2_{y\ddot{y}} \\
+\sigma^2_{\dot{y}x} & \sigma^2_{\dot{y}\dot{x}} & \sigma^2_{\dot{y}\ddot{x}} & \sigma^2_{\dot{y}y} & \sigma^2_{\dot{y}} & \sigma^2_{\dot{y}\ddot{y}} \\
+\sigma^2_{\ddot{y}x} & \sigma^2_{\ddot{y}\dot{x}} & \sigma^2_{\ddot{y}\ddot{x}} & \sigma^2_{\ddot{y}y} & \sigma^2_{\ddot{y}\dot{y}} & \sigma^2_{\ddot{y}}
+\end {bmatrix}
+```
+
+Now similar to the Covariance Matrix. We will assume that the process noise for the **longitude** and **latitude** are not correlated so that the mutual terms may be set to 0.
+
+Therefore our matrix Q is represented as:
+
+```math
+Q = \begin {bmatrix} 
+\sigma^2_x & \sigma^2_{x\dot{x}} & \sigma^2_{x\ddot{x}} & 0 & 0 & 0 \\
+\sigma^2_{\dot{x}x} & \sigma^2_{\dot{x}} & \sigma^2_{\dot{x}\ddot{x}} & 0 & 0 & 0 \\
+\sigma^2_{\ddot{x}x} & \sigma^2_{\ddot{x}\dot{x}} & \sigma^2_{\ddot{x}} & 0 & 0 & 0 \\
+0 & 0 & 0 & \sigma^2_{y} & \sigma^2_{y\dot{y}} & \sigma^2_{y\ddot{y}} \\
+0 & 0 & 0 & \sigma^2_{\dot{y}y} & \sigma^2_{\dot{y}} & \sigma^2_{\dot{y}\ddot{y}} \\
+0 & 0 & 0 & \sigma^2_{\ddot{y}y} & \sigma^2_{\ddot{y}\dot{y}} & \sigma^2_{\ddot{y}}
+\end {bmatrix}
+```
+
+Now, importantly we will project the random variance in acceleration $\sigma^2_a$ on our dynamic model using, F, the state transition matrix.
+
+
+## 3. State Update Equation – estimating the current state based on the known past estimation and present measurement.
 
 ### Links to External Resources:
 [Understanding the Covariance Matrix](https://www.youtube.com/watch?v=152tSYtiQbw).
+
+
