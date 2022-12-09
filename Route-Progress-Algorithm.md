@@ -34,7 +34,7 @@ Here is how to interpret the data shown above:
 - the closest coordinate exists in the set of coordinates from one rtept, to another rtept lying along the LineString which is made up of the <rtept lat="42.730777" lon="-73.677212">, <rtept lat="42.727822" lon="-73.678042>, etc...
 #
 For illustration purposes only, here is a diagram which outlines some of these key points:
-![progress-along-route-figure1](https://user-images.githubusercontent.com/54871600/206605483-62fac541-dcfb-4677-aa6e-01b5dbc1e303.png)
+![progress-along-route-figure1 drawio](https://user-images.githubusercontent.com/54871600/206615493-9cfee5b6-0ed6-4db8-a803-1a1c6c9cf5aa.png)
 #
   3) Check if the distance between the current bus location to the closest coordinate is within Constants.isOnRouteThreshold
      - true -> return true (implying that the current bus location is on route_m)
