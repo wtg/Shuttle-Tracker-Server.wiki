@@ -213,10 +213,121 @@ Q = \begin {bmatrix}
 
 Now, importantly we will project the random variance in acceleration $\sigma^2_a$ on our dynamic model using, F, the state transition matrix.
 
+For mathematical convenience let us first define a matrix, **$Q_a$**:
+
+```math
+Q_a = \begin {bmatrix}
+0 & 0 & 0 \\
+0 & 0 & 0 \\
+0 & 0 & 1
+\end {bmatrix}
+\sigma_a^2
+```
+
+Therefore, we now must remember that Q represents the process noise matrix which is givne as follows:
+
+```math
+Q = FQ_aF^T
+```
+Remember from Equation 1 that we have, ***$F$**, and that we have just derived **$Q_a$**. Therefore we can substitute and get:
+```math
+F = \begin {bmatrix} 
+1 & \Delta t & 0.5\Delta t^2 \\
+0 & 1 & \Delta t \\
+0 & 0 & 1
+\end {bmatrix}
+```
+```math
+= \begin {bmatrix} 
+1 & \Delta t & 0.5\Delta t^2 \\
+0 & 1 & \Delta t \\
+0 & 0 & 1
+\end {bmatrix}
+\begin {bmatrix}
+0 & 0 & 0 \\
+0 & 0 & 0 \\
+0 & 0 & 1
+\end {bmatrix}
+\begin {bmatrix}
+1 & 0 & 0 \\
+\Delta t & 1 & 0 \\
+\Delta t^2 & \Delta t & 1
+\end {bmatrix}
+```
+```math
+= \begin {bmatrix}
+0 & 0 & \frac{\Delta t^2}{2} \\
+0 & 0 & \Delta t \\
+0 & 0 & 1
+\end {bmatrix}
+\begin {bmatrix}
+1 & 0 & 0 \\
+\Delta t & 1 & 0 \\
+\Delta t^2 & \Delta t & 1
+\end {bmatrix}
+```
+```math
+= \begin{bmatrix}
+\frac{\Delta t^4}{4} & \frac{\Delta t^3}{2} & \frac{\Delta t^2}{2} \\
+\frac{\Delta t^3}{3} & \Delta t^2 & \Delta t \\
+\frac{\Delta t^2}{2} & \Delta t & 1
+\end {bmatrix}
+```
+
+Therefore our final Q matrix is given as:
+
+```math
+Q = \begin {bmatrix} 
+\frac{\Delta t^4}{4} & \frac{\Delta t^3}{2} & \frac{\Delta t^2}{2} & 0 & 0 & 0 \\
+\frac{\Delta t^3}{3} & \Delta t^2 & \Delta t & 0 & 0 & 0 \\
+\frac{\Delta t^2}{2} & \Delta t & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & \frac{\Delta t^4}{4} & \frac{\Delta t^3}{2} & \frac{\Delta t^2}{2} \\
+0 & 0 & 0 & \frac{\Delta t^3}{3} & \Delta t^2 & \Delta t \\
+0 & 0 & 0 & \frac{\Delta t^2}{2} & \Delta t & 1
+\end {bmatrix}
+\sigma_a^2
+```
+
+which has the following physical representations:
+
+$\Delta t$ is the time between successive measurements
+$\sigma_a^2$ is a random variance in acceleration.
+
+Finally, we have all the pieces we need to construct the Covariance Extrapolation Equation.
+
+Therefore we have:
+
+```math
+P_{n+1,n} = FP_{n,n}F^T+Q
+```
+```math
+\begin {bmatrix} 
+p_{x_{n+1,n}} & p_{x\dot{x}_{n+1,n}} & p_{x\ddot{x}_{n+1,n}} & 0 & 0 & 0 \\
+p_{\dot{x}x_{n+1,n}} & p_{\dot{x}_{n+1,n}} & p_{\dot{x}\ddot{x}_{n+1,n}} & 0 & 0 & 0 \\
+p_{\ddot{x}x_{n+1,n}} & p_{\ddot{x}\dot{x}_{n+1,n}} & p_{\ddot{x}_{n+1,n}} & 0 & 0 & 0 \\
+0 & 0 & 0 & p_{y_{n+1,n}} & p_{y\dot{y}_{n+1,n}} & p_{y\ddot{y}_{n+1,n}} \\
+0 & 0 & 0 & p_{\dot{y}y_{n+1,n}} & p_{\dot{y}_{n+1,n}} & p_{\dot{y}\ddot{y}_{n+1,n}} \\
+0 & 0 & 0 & p_{\ddot{y}y_{n+1,n}} & p_{\ddot{y}\dot{y}_{n+1,n}} & p_{\ddot{y}_{n+1,n}}
+\end {bmatrix} =
+\begin {bmatrix} 
+1 & \Delta t & 0.5\Delta t^2 & 0 & 0 & 0 \\
+0 & 1 & \Delta t & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & \Delta t & 0.5\Delta t^2 \\
+0 & 0 & 0 & 0 & 1 & \Delta t \\
+0 & 0 & 0 & 0 & 0 & 1
+\end {bmatrix}
+\times
+\begin {bmatrix} 
+p_{x_{n,n}} & p_{x\dot{x}_{n,n}} & p_{x\ddot{x}_{n,n}} & 0 & 0 & 0 \\
+p_{\dot{x}x_{n,n}} & p_{\dot{x}_{n,n}} & p_{\dot{x}\ddot{x}_{n,n}} & 0 & 0 & 0 \\
+p_{\ddot{x}x_{n,n}} & p_{\ddot{x}\dot{x}_{n,n}} & p_{\ddot{x}_{n,n}} & 0 & 0 & 0 \\
+0 & 0 & 0 & p_{y_{n,n}} & p_{y\dot{y}_{n,n}} & p_{y\ddot{y}_{n,n}} \\
+0 & 0 & 0 & p_{\dot{y}}
+\end {bmatrix}
+```
 
 ## 3. State Update Equation – estimating the current state based on the known past estimation and present measurement.
 
 ### Links to External Resources:
 [Understanding the Covariance Matrix](https://www.youtube.com/watch?v=152tSYtiQbw).
-
-
