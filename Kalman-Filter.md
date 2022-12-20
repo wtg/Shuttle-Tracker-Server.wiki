@@ -290,26 +290,25 @@ Q = \begin {bmatrix}
 
 which has the following physical representations:
 
-$\Delta t$ is the time between successive measurements
-$\sigma_a^2$ is a random variance in acceleration.
+* $\Delta t$ is the time between successive measurements
+* $\sigma_a^2$ is a random variance in acceleration.
 
 Finally, we have all the pieces we need to construct the Covariance Extrapolation Equation.
 
-Therefore we have:
+Therefore we have our Covariance Extrapolation Equation given as:
 
 ```math
-P_{n+1,n} = FP_{n,n}F^T+Q
-```
-```math
-\begin {bmatrix} 
+P_{n+1,n} = \begin {bmatrix} 
 p_{x_{n+1,n}} & p_{x\dot{x}_{n+1,n}} & p_{x\ddot{x}_{n+1,n}} & 0 & 0 & 0 \\
 p_{\dot{x}x_{n+1,n}} & p_{\dot{x}_{n+1,n}} & p_{\dot{x}\ddot{x}_{n+1,n}} & 0 & 0 & 0 \\
 p_{\ddot{x}x_{n+1,n}} & p_{\ddot{x}\dot{x}_{n+1,n}} & p_{\ddot{x}_{n+1,n}} & 0 & 0 & 0 \\
 0 & 0 & 0 & p_{y_{n+1,n}} & p_{y\dot{y}_{n+1,n}} & p_{y\ddot{y}_{n+1,n}} \\
 0 & 0 & 0 & p_{\dot{y}y_{n+1,n}} & p_{\dot{y}_{n+1,n}} & p_{\dot{y}\ddot{y}_{n+1,n}} \\
 0 & 0 & 0 & p_{\ddot{y}y_{n+1,n}} & p_{\ddot{y}\dot{y}_{n+1,n}} & p_{\ddot{y}_{n+1,n}}
-\end {bmatrix} =
-\begin {bmatrix} 
+\end {bmatrix} = FP_{n,n}F^T+Q
+```
+```math
+= \begin {bmatrix} 
 1 & \Delta t & 0.5\Delta t^2 & 0 & 0 & 0 \\
 0 & 1 & \Delta t & 0 & 0 & 0 \\
 0 & 0 & 1 & 0 & 0 & 0 \\
@@ -317,14 +316,31 @@ p_{\ddot{x}x_{n+1,n}} & p_{\ddot{x}\dot{x}_{n+1,n}} & p_{\ddot{x}_{n+1,n}} & 0 &
 0 & 0 & 0 & 0 & 1 & \Delta t \\
 0 & 0 & 0 & 0 & 0 & 1
 \end {bmatrix}
-\times
 \begin {bmatrix} 
 p_{x_{n,n}} & p_{x\dot{x}_{n,n}} & p_{x\ddot{x}_{n,n}} & 0 & 0 & 0 \\
 p_{\dot{x}x_{n,n}} & p_{\dot{x}_{n,n}} & p_{\dot{x}\ddot{x}_{n,n}} & 0 & 0 & 0 \\
 p_{\ddot{x}x_{n,n}} & p_{\ddot{x}\dot{x}_{n,n}} & p_{\ddot{x}_{n,n}} & 0 & 0 & 0 \\
 0 & 0 & 0 & p_{y_{n,n}} & p_{y\dot{y}_{n,n}} & p_{y\ddot{y}_{n,n}} \\
-0 & 0 & 0 & p_{\dot{y}}
+0 & 0 & 0 & p_{\dot{y}y_{n,n}} & p_{\dot{y}_{n,n}} & p_{\dot{y}\ddot{y}_{n,n}} \\
+0 & 0 & 0 & p_{\ddot{y}y_{n,n}} & p_{\ddot{y}\dot{y}_{n,n}} & p_{\ddot{y}_{n,n}}
 \end {bmatrix}
+\begin {bmatrix}
+1 & 0 & 0 & 0 & 0 & 0 \\
+\Delta t & 1 & 0 & 0 & 0 & 0 \\
+0.5\Delta t^2 & \Delta t & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & 0 & 0\\
+0 & 0 & 0 & 0 & \Delta t & 1 \\
+0 & 0 & 0 & 0.5\Delta t^2 & \Delta t & 1
+\end {bmatrix}
++ \begin {bmatrix} 
+\frac{\Delta t^4}{4} & \frac{\Delta t^3}{2} & \frac{\Delta t^2}{2} & 0 & 0 & 0 \\
+\frac{\Delta t^3}{3} & \Delta t^2 & \Delta t & 0 & 0 & 0 \\
+\frac{\Delta t^2}{2} & \Delta t & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & \frac{\Delta t^4}{4} & \frac{\Delta t^3}{2} & \frac{\Delta t^2}{2} \\
+0 & 0 & 0 & \frac{\Delta t^3}{3} & \Delta t^2 & \Delta t \\
+0 & 0 & 0 & \frac{\Delta t^2}{2} & \Delta t & 1
+\end {bmatrix}
+\sigma_a^2
 ```
 
 ## 3. State Update Equation – estimating the current state based on the known past estimation and present measurement.
