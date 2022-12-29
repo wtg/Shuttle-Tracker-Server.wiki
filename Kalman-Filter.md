@@ -766,4 +766,4 @@ Note that although our x, and y represent longitude and latitude, the $R_n$ is a
 ### Links to External Resources:
 * [1]. [Understanding the Covariance Matrix](https://www.youtube.com/watch?v=152tSYtiQbw).
 * [2]. [Kalman Filter Wikiwand](https://www.wikiwand.com/en/Kalman_filter#/Example_application)
-* [3]. [Kalman Filter Example](https://www.kalmanfilter.net/multiExamples.html)
+* [3]. [Introduction to the Kalman Filter](https://www.kalmanfilter.net/background.html)
