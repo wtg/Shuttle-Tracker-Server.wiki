@@ -7,7 +7,9 @@ Our production server supports opening a remote shell over SSH. (You must be con
     - Replace `shuttletracker_new` with `shuttletracker_new_staging` for the staging environment.
 3. Run `su postgres`.
 4. Run `psql`.
-5. Run your manual SQL queries.
+5. Run `\c shuttletracker_new`.
+    - Replace `shuttletracker_new` with `shuttletracker_new_staging` for the staging environment.
+6. Run your manual SQL queries.
 
 ### Migration Versions
 With the introduction of our in-house versioned migrator, you might occasionally need to add migration-version records manually on the production server, such as when you encounter a deployment error that complains that a particular versioned database table already exists. You can use following SQL query to do so:
