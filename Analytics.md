@@ -1,4 +1,6 @@
 # Data Tracked
+_NOTE: Some of the following details are outdated. We plan to update this page soon._
+
 - **Number of people who opt in to/out of analytics**
    - The number of people who opt out may be difficult/impossible to calculate, but we can get a pretty reliable number for how many people opted into analytics
    - Upon opting in, each user is given a pseudonymous UUID so that we can keep track of their preferences/data
