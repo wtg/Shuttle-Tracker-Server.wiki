@@ -89,11 +89,11 @@ If, while following the steps above, you run into either the `CREATE DATABASE sh
         - “Windows Subsystem for Linux”
     3. Select “OK” and restart your computer.
 2. Upgrade from WSL 1 to WSL 2.
-    1. Download and install the WSL kernel update: https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi
+    1. Download and install the [WSL kernel update](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi).
     2. Open the Windows Command Prompt as administrator.
     3. Run `wsl -l -v`.
         - This will show you a list of installed Linux distributions.
-    4. Run `wsl --set-version [distribution] 2`, where [distribution] is the distribution listed in step 2.iii that you want to update.
+    4. Run `wsl --set-version [distribution] 2`, where `[distribution]` is the distribution listed in step 2.iii that you want to update.
     5. Run `wsl -l -v` again to verify that the WSL version has been updated.
 
 ## Setting Up pgAdmin
