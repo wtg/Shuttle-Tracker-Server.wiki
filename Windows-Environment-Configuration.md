@@ -5,7 +5,7 @@
     3. Complete the guided Ubuntu set-up process.
 2. Download and unpack Swift.
     1. Go to the [Swift download page](https://www.swift.org/download/).
-    2. Copy the download link for Swift 5.7 for Ubuntu 22.04 on your processor architecture (either `x86_64` or `aarch64`).
+    2. Copy the download link for Swift 5.8.1 (or whatever the latest version is) for Ubuntu 22.04 on your processor architecture (either `x86_64` or `aarch64`).
     3. Open an Ubuntu terminal as `root`.
     4. Run `apt-get install binutils gh git gnupg2 libc6-dev libcurl4 libedit2 libgcc-9-dev libpython2.7 libsqlite3-dev libsqlite3-0 libstdc++-9-dev libxml2 libz3-dev pkg-config postgresql tzdata uuid-dev wget zlib1g-dev`
     5. Run `cd ~/`.
