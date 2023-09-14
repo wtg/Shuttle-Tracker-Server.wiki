@@ -7,7 +7,7 @@
     1. Go to the [Swift download page](https://www.swift.org/download/).
     2. Copy the download link for Swift 5.8.1 (or whatever the latest version is) for Ubuntu 22.04 on your processor architecture (either `x86_64` or `aarch64`).
     3. Open an Ubuntu terminal as `root`.
-    4. Run `apt-get install binutils gh git gnupg2 libc6-dev libcurl4 libedit2 libgcc-9-dev libpython2.7 libsqlite3-dev libsqlite3-0 libstdc++-9-dev libxml2 libz3-dev pkg-config postgresql tzdata uuid-dev wget zlib1g-dev`
+    4. Run `apt-get install binutils gh git gnupg2 libc6-dev libcurl4 libedit2 libgcc-9-dev libpython2.7 libsqlite3-dev libsqlite3-0 libstdc++-9-dev libxml2 libz3-dev pkg-config postgresql tzdata uuid-dev wget zlib1g-dev`.
     5. Run `cd ~/`.
     6. Run `wget [swift-link]`, where `[swift-link]` is the link that you copied in step 2.ii.
     7. Run `tar -xvzf [swift-archive]`, where `[swift-archive]` is the path to the archive file that you dowloaded in step 2.vi.
@@ -27,7 +27,7 @@
         - Make sure to include the semicolon!
         - `[sql-password]` doesn’t have to be secure because your local PostgreSQL server won’t be accessible over the Internet. However, the password _will_ be stored in plain text, so don’t reuse a different password that does need to remain secure.
     7. Type `\q` and hit the Return key.
-    8. Close the Untuntu terminal.
+    8. Close the Ubuntu terminal.
 4. Install and configure Visual Studio Code.
     1. Install Visual Studio Code from the Microsoft Store.
     2. Open Visual Studio Code.
