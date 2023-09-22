@@ -6,7 +6,7 @@ Push notifications are a useful addition to a web application as they allow the 
 Much like how Swift is used to create Apple applications, Google has its own equivalent language known as Kotlin which is used for Android apps. Kotlin is an object-oriented language that functions very similarly to Java and JavaScript, allowing the user to directly alter both front-end and back-end code when needed. Programming a simple push notification is a long and somewhat tedious process, requiring the creation of multiple different object types imported from different libraries to generate the icons and message the user should receive. The takeaway from this method is that it should be avoided unless the developer truly wants to understand how Kotlin works at a fundamental level, which is unnecessary for us since we are using Swift.
 
 ![image](https://github.com/wtg/Shuttle-Tracker-Server/assets/101493919/d45758ef-bf6a-4c48-9850-e65c105610ac)
-Table showing the functions required to create a push notification using Kotlin
+[Table shows the methods that are required to create a push notification using Kotlin](https://www.geeksforgeeks.org/how-to-push-notification-in-android/)
 
 ## Firebase Cloud Messaging (FCM)
 ### General Use
