@@ -28,7 +28,7 @@ FCM is useful to Shuttle Tracker because it allows us to easily get analytics in
 There are two plans that are available to users. The first, known as the Spark plan, is a free plan to the developer until the amount of app users reaches a certain threshold, at which point the developer must upgrade to the Blaze plan, which varies in price depending on the requirements of the developer.
 
 # References
-https://developer.android.com/develop/ui/views/notifications/build-notification#kotlin
-https://www.geeksforgeeks.org/firebase-introduction/#
-https://www.geeksforgeeks.org/how-to-push-notification-in-android/
-https://firebase.google.com/pricing
+[Kotlin Notification Creation](https://developer.android.com/develop/ui/views/notifications/build-notification#kotlin)
+[GeeksForGeeks Firebase Introduction](https://www.geeksforgeeks.org/firebase-introduction/#)
+[GeeksForGeeks Android Push Notifications](https://www.geeksforgeeks.org/how-to-push-notification-in-android/)
+[FCM Pricing](https://firebase.google.com/pricing)
