@@ -1,7 +1,7 @@
 # Summary
 Push notifications are a useful addition to a web application as they allow the user to keep track of important events and reminders. In the case of Shuttle Tracker, we want to use it to notify the user if a bus is on its way to their location (the closest stop to the user). There are many different methods of implementing these notifications to interface with the database. 
 
-# Methods of Implementation
+# Implementation
 ## Kotlin
 Much like how Swift is used to create Apple applications, Google has its own equivalent language known as Kotlin which is used for Android apps. Kotlin is an object-oriented language that functions very similarly to Java and JavaScript, allowing the user to directly alter both front-end and back-end code when needed. Programming a simple push notification is a long and somewhat tedious process, requiring the creation of multiple different object types imported from different libraries to generate the icons and message the user should receive. The takeaway from this method is that it should be avoided unless the developer truly wants to understand how Kotlin works at a fundamental level, which is unnecessary for us since we are using Swift.
 
