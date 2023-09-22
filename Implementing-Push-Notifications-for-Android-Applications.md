@@ -9,7 +9,7 @@ Much like how Swift is used to create Apple applications, Google has its own equ
 [Table shows the methods that are required to create a push notification using Kotlin](https://www.geeksforgeeks.org/how-to-push-notification-in-android/)
 
 ## Firebase Cloud Messaging (FCM)
-### General Use
+### High-Level Summary
 Firebase Cloud Messaging or FCM is another application that was developed by Google for the purpose of app development, however, unlike Kotlin, FCM requires no programming to use as it is used for its database utilities. Think of FCM as Google's version of Amazon's AWS Cloud Service. FCM is useful for three different parts of server programming: App Development, App Growth, and Mobile Advertising. For app development, it can be used for server hosting, cloud messaging, generating crash reports, user authentication, and testing. The app growth section encompasses user invite functions, web search advertising, remoting configs, notifications, and dynamic links. The final category is self-explanatory, so no further details need to be given on it. 
 
 ### What we care about
