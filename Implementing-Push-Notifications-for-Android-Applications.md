@@ -15,6 +15,9 @@ Firebase Cloud Messaging or FCM is another application that was developed by Goo
 ### What we care about
 FCM is useful to Shuttle Tracker because it allows us to easily get analytics information without a gigantic section of code. It is especially useful for its push notification, app performance monitoring, and crash report functions. The notifications can be used as described in the summary above, to notify users of buses in transit. The performance monitoring and crash report features would be purely for developer use to make sure everything is working as intended with the Android mobile app.
 
+### Setting Up FCM
+Unfortunately, since Swift is not a language that is supported by Google, the easiest method of setting FCM up is the [manual implementation](https://developers.google.com/identity/protocols/oauth2/service-account#java).
+
 ### Pros of FCM
 * Free for new developers
 * Real-time db is available
@@ -33,3 +36,4 @@ There are two plans that are available to users. The first, known as the Spark p
 3. https://www.geeksforgeeks.org/how-to-push-notification-in-android/ 
 4. https://firebase.google.com/pricing 
 5. https://medium.com/atlas/getting-started-with-firebase-for-server-side-swift-93c11098702a
+6. https://developers.google.com/identity/protocols/oauth2/service-account
