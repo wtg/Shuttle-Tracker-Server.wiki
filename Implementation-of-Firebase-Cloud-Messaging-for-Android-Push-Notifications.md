@@ -14,7 +14,7 @@ Your Android application should be seamlessly integrated with Firebase Cloud Mes
 A Swift server environment is required to handle the server-side logic for sending FCM notifications. You can choose from several Swift server frameworks, such as Vapor, Kitura, and Perfect. The selection of the framework should be based on the specific requirements and objectives of your project. Each of these frameworks provides a robust foundation for building server applications in Swift.
 
 ## Step 1: Setting Up Firebase Cloud Messaging
-###a. Creation of a Firebase Project
+### a. Creation of a Firebase Project
 The initial step in implementing Firebase Cloud Messaging (FCM) involves creating a Firebase project via the Firebase Console. A Firebase project serves as a centralized hub for managing various Firebase services, including FCM. This project will facilitate the delivery of push notifications to Android devices.
 
 To create a Firebase project, follow these detailed steps:
