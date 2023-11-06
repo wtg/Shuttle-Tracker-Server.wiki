@@ -39,7 +39,7 @@ Create Project: Click the "Create project" button to complete the project creati
 
 Your Firebase project is now created and ready for FCM integration. The project dashboard provides access to various Firebase services, including FCM. The next step involves obtaining the necessary configuration files for Android integration.
 
-###b. Acquisition of google-services.json
+### b. Acquisition of google-services.json
 After successfully creating your Firebase project, the next crucial step is to acquire the google-services.json configuration file. This file contains essential settings and metadata required to integrate Firebase services, including FCM, into your Android application. To obtain the google-services.json file, follow these detailed instructions:
 
 Access Project Settings: From your Firebase project dashboard, click on the gear icon (settings) located at the top left of the screen. This will open the "Project settings."
