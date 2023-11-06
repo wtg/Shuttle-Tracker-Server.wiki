@@ -109,11 +109,17 @@ In conclusion, this comprehensive guide has delivered a profound understanding o
 
 ## References
 https://www.geeksforgeeks.org/firebase-introduction/#
+
 https://www.geeksforgeeks.org/how-to-push-notification-in-android/
+
 https://medium.com/atlas/getting-started-with-firebase-for-server-side-swift-93c11098702a
+
 https://developers.google.com/identity/protocols/oauth2/service-account
+
 https://firebase.google.com/docs/cloud-messaging/send-message#python
+
 https://www.youtube.com/watch?v=34kvGKdPN2k
+
 https://www.youtube.com/watch?v=WmKRWoqdC_Y
 
 
