@@ -54,7 +54,7 @@ Within the confines of the FCM route, the task of crafting FCM messages becomes 
 
 For a well-rounded implementation, meticulous attention must be given to the inclusion of details such as notification titles, bodies, and other pertinent data. Subsequently, these messages are dispatched to specific Android devices, each identified by its unique FCM token.
 
-### Step 4: Dispatch of a Notification
+## Step 4: Dispatch of a Notification
 With the Swift server primed and the FCM route firmly in place, the process of transmitting push notifications may commence. This step assumes a pivotal role in ensuring that your server establishes effective communication with Android devices through Firebase Cloud Messaging.
 
 The initiation of the notification dispatch entails the submission of a GET request to the designated endpoint within your Swift server. The nature of this request should be finely tuned to cater to the specific requirements of the notifications, including the customization of notification content and the specification of the FCM token associated with the target device.
