@@ -5,8 +5,8 @@
     3. Complete the guided Ubuntu set-up process.
 2. Download and unpack Swift.
     1. Go to the [Swift download page](https://www.swift.org/download/).
-    2. Copy the download link for Swift 5.8.1 (or whatever the latest version is) for Ubuntu 22.04 on your processor architecture (either `x86_64` or `aarch64`).
-    3. Open an Ubuntu terminal as `root`.
+    2. Copy the download link for Swift 5.9.2 (or whatever the latest version is) for Ubuntu 22.04 on your processor architecture (either “x86_64” or “aarch64”).
+    3. Open an Ubuntu terminal as root.
     4. Run `apt-get install binutils gh git gnupg2 libc6-dev libcurl4 libedit2 libgcc-9-dev libpython2.7 libsqlite3-dev libsqlite3-0 libstdc++-9-dev libxml2 libz3-dev pkg-config postgresql tzdata uuid-dev wget zlib1g-dev`.
     5. Run `cd ~/`.
     6. Run `wget [swift-link]`, where `[swift-link]` is the link that you copied in step 2.ii.
@@ -17,7 +17,7 @@
     10. Run `echo 'export PATH="$PATH":/root/swift/usr/bin' >> ~/.bashrc`.
     11. Close the Ubuntu terminal.
 3. Set up PostgreSQL.
-    1. Open an Ubuntu terminal as `root`.
+    1. Open an Ubuntu terminal as root.
     2. Run `service postgresql start`.
     3. Run `su postgres`.
     4. Run `psql`.
@@ -26,7 +26,7 @@
     6. Run `ALTER USER postgres PASSWORD '[sql-password]';`, where `[sql-password]` is a new password of your choice.
         - Make sure to include the semicolon!
         - `[sql-password]` doesn’t have to be secure because your local PostgreSQL server won’t be accessible over the Internet. However, the password _will_ be stored in plain text, so don’t reuse a different password that does need to remain secure.
-    7. Type `\q` and hit the Return key.
+    7. Type `\q` and press Return.
     8. Close the Ubuntu terminal.
 4. Install and configure Visual Studio Code.
     1. Install Visual Studio Code from the Microsoft Store.
@@ -40,9 +40,9 @@
     7. Install the extension in the search results that’s named “Remote - WSL” and that’s published by “Microsoft”.
     8. Close Visual Studio Code.
 5. Clone the Shuttle Tracker Server repository.
-    1. Open an Ubuntu terminal as `root`.
-    2. Run `cd /mnt/c/Users/[win-username]/Documents/`, where `[win-username]` is your Windows username.
-        - You can use a different path if you prefer to keep your local Shuttle Tracker working copy elsewhere, but make sure that it’s still within `/mnt/c/` so that your Windows environment can easily see it.
+    1. Open an Ubuntu terminal as root.
+    2. Run `cd /home/[ubuntu-username]/`, where `[ubuntu-username]` is your Ubuntu username.
+        - You can use a different path if you prefer to keep your local Shuttle Tracker working copy elsewhere.
     3. Run `gh auth login` and follow the prompts to sign in to your GitHub account.
         - It’s recommended that you select the HTTPS protocol because some tools don’t work well with Git authentication over SSH.
         - Make sure to respond with `Y` to the prompt that asks if you want to authenticate Git with your GitHub credentials.
@@ -60,8 +60,13 @@
     7. Click “Install in WSL: Ubuntu” for “Swift”.
         - This should automatically install both “Swift” _and_ “CodeLLDB” in WSL.
     8. If prompted, select “Global”.
-    9. In the “Run” menu, select “Open Configurations”.
-    10. In the `launch.json` file that’s opened, add the following JSON snippet to both existing configurations.
+    9. Click the gear icon for “Swift” and select “Extension Settings” from the drop-down menu.
+    10. Set the “Swift: Path” setting to “/root/swift/usr/bin”.
+    11. Press Ctrl-Shift-P.
+    12. Type “Reload Window” and press Return.
+    13. In the “Run” menu, select “Open Configurations”
+        - If the “Open Configurations” menu item is disabled, then select “Add Configuration…” instead. Select “LLDB” in the prompt that follows.
+    14. In the `launch.json` file that’s opened, add the following JSON snippet to all existing configurations:
         ```json
         "env": {
             "POSTGRES_HOSTNAME": "localhost",
@@ -69,14 +74,13 @@
             "POSTGRES_PASSWORD": "[sql-password]"
         }
         ```
-    11. In the “Run” menu, select “Start Debugging”.
+    15. Replace all instances of `<executable file>` with `.build/debug/Server`
+    16. In the “Run” menu, select “Start Debugging”.
         - The first build might take a while. Future builds should be much faster.
         - If the first build fails, then try again. Sometimes, the build system unexpectedly exits too early.
-        - If a connection failure is reported in the console, then open a new Ubuntu terminal as `root` and run `service postgresql start`.
+        - If a connection failure is reported in the console, then open a new Ubuntu terminal as root and run `service postgresql start`.
 
 Currently, the server is configured to use the default PostgreSQL database, not the `shuttle_tracker` database that you created while following the above instructions. This could cause issues in the future if we change the database schema, so you might want to edit `configure.swift` to refer to the custom database. Don’t commit the change, though.
-
-Visual Studio Code might complain that your local Shuttle Tracker Server folder is in the Windows filesystem instead of the Ubuntu filesystem, which can cause performance issues. You can relocate the folder to the Ubuntu filesystem if you want to try to improve performance, but then other Windows tools, such as Git GUIs, might not be able to see it.
 
 ## Common Issues
 If, while following the steps above, you run into either the `CREATE DATABASE shuttle_tracker;` command hanging or `tar -xvzf [swift-archive]` returning error messages, then you might need to update WSL to version 2. (This solution only works for Windows users.)
@@ -113,7 +117,7 @@ This section is optional. It will install pgAdmin, a GUI tool for managing Postg
     4. Go to the connection tab and put `localhost` as the hostname/address, making sure that `postgres` is the username and that the password is set to the password that you chose when first setting up environment (“[sql-password]”).
     5. Save the server.
     6. If you haven’t already created the database using `CREATE DATABASE shuttle_tracker;`, then you can do the same here.
-        1. Right-click “Databases” under your server
+        1. Right-click “Databases” under your server.
         2. Select “Create” and then “Database…”.
         3. Name it `shuttle_tracker`.
         4. Select “Save”.
