@@ -4,7 +4,7 @@ As of 02/06/2024, the first GPX waypoint does not start at the Union and there a
 # The loop that leads into the union should stay the last waypoints for the West Route.
 Currently, the following 10 GPX waypoints are dedicated to just the loop that enters and exits out of the union's waypoint. The GPX waypoints of both routes are designed for drawing/readability purposes. The West route is drawn first followed by the East route. This allows it to flow into the waypoints of both of the routes. 
 > 
-           <rtept lat="42.730676" lon="-73.676552">
+            <rtept lat="42.730676" lon="-73.676552">
 		</rtept>
 		<rtept lat="42.730332" lon="-73.676657">
 		</rtept>
