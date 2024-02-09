@@ -26,4 +26,5 @@ Currently, the following 10 GPX waypoints are dedicated to just the loop that en
 
 ### End waypoints are not starting waypoints
 As stated before, the way that the routes work is based on drawing purposes. This means that it is not designed for algorithm work or waypoint manipulation. Currently, both routes will start from the Union, however, that does not mean that the last waypoints will also be at the Union. For the West Route, it will begin past the Union, but the last waypoints will be at the Union. The ETA algorithm will specifically use that idea where the first waypoints of the GPX file will not begin with the Union. 
-For the North Route, it will be the opposite of the West Route. It will start at the Union and the last 
+
+For the North Route, it will be the opposite of the West Route. It will start at the Union and the last waypoint will be away from the Union.
