@@ -32,7 +32,8 @@ For the North Route, it will be the opposite of the West Route. It will start at
 
 ### First 10 waypoints of North Route stays the same
 The first 10 waypoints of the North Route should remain the same as the algorithm utilizes the fact that the first 10 rtepts will be the same 10 rteps listed below. The algorithm will start from the 10th rtept, the last rtept from the below list, to begin tracking the distance a bus has started traveling. 
->           <rtept lat="42.730606" lon="-73.676315">
+>          
+            <rtept lat="42.730606" lon="-73.676315">
 		</rtept>
 		<rtept lat="42.730505" lon="-73.676350">
 		</rtept>
