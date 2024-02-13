@@ -31,6 +31,7 @@ As stated before, the way that the routes work is based on drawing purposes. Thi
 For the North Route, it will be the opposite of the West Route. It will start at the Union and the last waypoint will be away from the Union.
 
 ### First 10 waypoints of North Route stays the same
+The first 10 waypoints of the North Route should remain the same as the algorithm utilizes the fact that the first 10 rtepts will be the same 10 rteps listed below. The algorithm will start from the 10th rtept, the last rtept from the below list, to begin tracking the distance a bus has started traveling. 
 >           <rtept lat="42.730606" lon="-73.676315">
 		</rtept>
 		<rtept lat="42.730505" lon="-73.676350">
@@ -50,4 +51,3 @@ For the North Route, it will be the opposite of the West Route. It will start at
 		<rtept lat="42.730332" lon="-73.676657">
 		</rtept>
 		<rtept lat="42.730676" lon="-73.676552">
-The first 10 waypoints of the North Route should remain the same as the algorithm utilizes the fact that the first 10 rtepts will be the same 10 rteps listed above. The algorithm will start from the 10th rtept, the last rtept from the above list, to begin tracking the distance a bus has started traveling. 
