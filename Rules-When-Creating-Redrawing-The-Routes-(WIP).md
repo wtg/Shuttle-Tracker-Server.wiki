@@ -48,3 +48,6 @@ The first 8 waypoints of the North Route should remain the same as the algorithm
 		<rtept lat="42.730332" lon="-73.676657">
 		</rtept>
 		<rtept lat="42.730676" lon="-73.676552">
+### Distinguish by request stops 
+
+### North Route begins on Sage Ave
