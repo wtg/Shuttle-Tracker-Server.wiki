@@ -1,4 +1,4 @@
-# Updated 02/13/2024
+# Updated 02/17/2024
 # Introduction
 The first GPX waypoint does not start at the Union and there are only two routes, West and North. The implementation of the ETA algorithm will use this idea and thus future redraws/creations of routes should follow the following set of rules.
 
@@ -49,5 +49,6 @@ The first 8 waypoints of the North Route should remain the same as the algorithm
 		</rtept>
 		<rtept lat="42.730676" lon="-73.676552">
 ### Distinguish by request stops 
+There are some stops that the shuttles will stop only if passengers/students would like to get off at, otherwise, they will skip over it. One example of this is West hall on the West Route. Majority of the time, the driver will either skip it or ask if anybody is getting off there. Within the gpx file to create the route, there should be some description noting whether they are "No Request" or "Request Only". This can be done either as a description of each rtept or it can be any property of the rtept. There is currently a pull request to merge a piece of code implementing this property on the stops. Each time the gpx importing job is being done, this property will also be implemented. 
 
 ### North Route begins on Sage Ave
