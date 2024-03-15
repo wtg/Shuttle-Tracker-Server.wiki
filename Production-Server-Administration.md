@@ -70,6 +70,9 @@ Note that you must have already been granted SSH access to the production server
     - Replace `production` with `staging` for the staging environment.
     - Locally, the default branch will be named `main`, but on the production server, it’s named `master`, hence the need for `main:master` to specify the branch correspondence.
 
+### API Version Number
+If you make breaking changes to the public API, then make sure to increment the `apiVersion` static property in the `Constants` structure in [`Utilities.swift`](https://github.com/wtg/Shuttle-Tracker-Server/blob/main/Sources/Server/Utilities.swift). Doing so signals to Shuttle Tracker clients that are configured to work with a prior version of the API to prompt their users to update to newer versions of those respective clients.
+
 ## Certificate Renewal
 We use [Let’s Encrypt](https://letsencrypt.org) as our certificate authority. Let’s Encrypt issues to us 90-day SSL certificates that secure connections to our server over HTTPS. Because of the 90-day validity period, the certificates must be renewed before they expire.
 1. Open an SSH connection to the production server.
