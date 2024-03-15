@@ -23,9 +23,17 @@ As an administrator with `sudo` permissions, follow these instructions to add a 
 15. Run `chmod 700 .ssh`.
 16. Run `chmod 600 .ssh/authorized_keys`.
 17. Run `chown -R [rcs-id]:[rcs-id] .ssh`, where `[rcs-id]` is the RCS ID of the person to whom you want to grant SSH access.
-18. Have the person to whom you want to grant SSH access sign in to the production server by following the instructions in the [SSH Connections](#ssh-connections) section.
-19. Have the person to whom you want to grant SSH access run `passwd`.
-20. Have the person to whom you want to grant SSH access follow the prompts to set a new, secure password.
+18. If you want that the person have `sudo` permission, then run `sudo usermod -aG sudo [rcs-id]`, where `[rcs-id]` is the RCS ID of the person to whom you want to grant `sudo` permission.
+19. If you want that the person have deployment permission, then follow these steps:
+    1. Run `nano temp.pem`.
+    2. Paste in the contents of the public SSH key that the person sent you.
+    3. Press `Control-X` to exit.
+    4. Press `Y` to save the file.
+    5. Run `sudo dokku ssh-keys:add [rcs-id] temp.pem`, where `[rcs-id]` is the RCS ID of the person to whom you want to grant deployment permission.
+    6. Run `rm temp.pem`.
+20. Have the person to whom you want to grant SSH access sign in to the production server by following the instructions in the [SSH Connections](#ssh-connections) section.
+21. Have the person to whom you want to grant SSH access run `passwd`.
+22. Have the person to whom you want to grant SSH access follow the prompts to set a new, secure password.
     - The person doesn’t need to tell you or anyone else what their password is.
 
 ### Deleting an Existing User Account
