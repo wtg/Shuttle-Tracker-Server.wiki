@@ -11,6 +11,7 @@
 ### Code Organization
 1. 
 
+
 <img width="800" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/c7944e36-578c-449a-a8f3-75fe98a12d7f">
 
 
