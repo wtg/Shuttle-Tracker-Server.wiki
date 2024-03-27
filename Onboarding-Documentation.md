@@ -1,17 +1,17 @@
 ##  1. High-Level Overview
 1. Architecture
 ### Architecture Pattern
-> 1. Model
-> 2. Controller
-> 3. Migrations
-> 4. Jobs
+1. Model
+2. Controller
+3. Migrations
+4. Jobs
 ### Technology stack
-> 1. Swift
-> 2. Fluent
+1. Swift
+2. Fluent
 ### Code Organization
-> 1. 
+1. 
 
-<img width="428" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/c7944e36-578c-449a-a8f3-75fe98a12d7f">
+<img width="800" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/c7944e36-578c-449a-a8f3-75fe98a12d7f">
 
 
 ## 2. Key Components
