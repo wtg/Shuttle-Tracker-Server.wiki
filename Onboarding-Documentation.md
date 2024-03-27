@@ -17,22 +17,38 @@
 
 ## 2. Key Components
 The shuttle tracker has the following controllers:
-- Analytics: Responsible for 
+- Analytics
+> Responsible for 
 - AnalyticsEntries
+> Responsible for 
 - AnalyticsEntry
+> Responsible for 
 - AndroidRedirects
+> Responsible for 
 - Announcement 
+> Responsible for 
 - Announcements
+> Responsible for 
 - Bus
+> Responsible for 
 - Buses
+> Responsible for 
 - DataFeed
+> Responsible for 
 - Log
+> Responsible for 
 - Logs
+> Responsible for 
 - Milestone
+> Responsible for 
 - Milestones
+> Responsible for 
 - Notifications
+> Responsible for 
 - NotificationDevice
+> Responsible for 
 - NotificationDevices
+> Responsible for 
 - Redirects
 - Routes
 - Schedule
