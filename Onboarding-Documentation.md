@@ -50,13 +50,21 @@ The shuttle tracker has the following controllers:
 - NotificationDevices
 > Responsible for 
 - Redirects
+> Responsible for 
 - Routes
+> Responsible for 
 - Schedule
+> Responsible for 
 - Stop
+> Responsible for 
 - Stops
+> Responsible for 
 - SwiftUIRedirects
+> Responsible for 
 - Version
+> Responsible for 
 - WebDirects
+> Responsible for 
 
 
 ## 2. API End Points
