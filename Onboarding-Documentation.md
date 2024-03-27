@@ -40,3 +40,123 @@ The shuttle tracker has the following controllers:
 - SwiftUIRedirects
 - Version
 - WebDirects
+
+## 2. API End Points
+
+### Analytics:
+* Endpoints:
+* Parameters:
+* Responses:
+
+### AnalyticsEntries
+* Endpoints:
+* Parameters:
+* Responses:
+
+### AnalyticsEntry
+* Endpoints:
+* Parameters:
+* Responses:
+
+### AndroidRedirects
+* Endpoints:
+* Parameters:
+* Responses:
+
+### Announcement 
+* Endpoints:
+* Parameters:
+* Responses:
+
+### Announcements
+* Endpoints:
+* Parameters:
+* Responses:
+
+### Bus
+* Endpoints:
+* Parameters:
+* Responses:
+
+### Buses
+* Endpoints:
+* Parameters:
+* Responses:
+
+### DataFeed
+* Endpoints:
+* Parameters:
+* Responses:
+
+### Log
+* Endpoints:
+* Parameters:
+* Responses:
+
+### Logs
+* Endpoints:
+* Parameters:
+* Responses:
+
+Milestone
+Endpoints:
+Parameters:
+Responses:
+
+Milestones
+Endpoints:
+Parameters:
+Responses:
+
+Notifications
+Endpoints:
+Parameters:
+Responses:
+
+NotificationDevice
+Endpoints:
+Parameters:
+Responses:
+
+NotificationDevices
+Endpoints:
+Parameters:
+Responses:
+
+Redirects
+Endpoints:
+Parameters:
+Responses:
+
+Routes
+Endpoints:
+Parameters:
+Responses:
+Schedule
+Endpoints:
+Parameters:
+Responses:
+Stop
+Endpoints:
+Parameters:
+Responses:
+
+Stops
+Endpoints:
+Parameters:
+Responses:
+
+SwiftUIRedirects
+Endpoints:
+Parameters:
+Responses:
+
+Version
+Endpoints:
+Parameters:
+Responses:
+
+### WebDirects
+* Endpoints:
+* Parameters:
+* Responses:
