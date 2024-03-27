@@ -98,63 +98,65 @@ The shuttle tracker has the following controllers:
 * Parameters:
 * Responses:
 
-Milestone
-Endpoints:
-Parameters:
-Responses:
+### Milestone
+* Endpoints:
+* Parameters:
+* Responses:
 
-Milestones
-Endpoints:
-Parameters:
-Responses:
+### Milestones
+* Endpoints:
+* Parameters:
+* Responses:
 
-Notifications
-Endpoints:
-Parameters:
-Responses:
+### Notifications
+* Endpoints:
+* Parameters:
+* Responses:
 
-NotificationDevice
-Endpoints:
-Parameters:
-Responses:
+### NotificationDevice
+* Endpoints:
+* Parameters:
+* Responses:
 
-NotificationDevices
-Endpoints:
-Parameters:
-Responses:
+### NotificationDevices
+* Endpoints:
+* Parameters:
+* Responses:
 
-Redirects
-Endpoints:
-Parameters:
-Responses:
+### Redirects
+* Endpoints:
+* Parameters:
+* Responses:
 
-Routes
-Endpoints:
-Parameters:
-Responses:
-Schedule
-Endpoints:
-Parameters:
-Responses:
-Stop
-Endpoints:
-Parameters:
-Responses:
+### Routes
+* Endpoints:
+* Parameters:
+* Responses:
 
-Stops
-Endpoints:
-Parameters:
-Responses:
+### Schedule
+* Endpoints:
+* Parameters:
+* Responses:
 
-SwiftUIRedirects
-Endpoints:
-Parameters:
-Responses:
+### Stop
+* Endpoints:
+* Parameters:
+* Responses:
 
-Version
-Endpoints:
-Parameters:
-Responses:
+### Stops
+* Endpoints:
+* Parameters:
+* Responses:
+
+### SwiftUIRedirects
+* Endpoints:
+* Parameters:
+* Responses:
+
+### Version
+* Endpoints:
+* Parameters:
+* Responses:
 
 ### WebDirects
 * Endpoints:
