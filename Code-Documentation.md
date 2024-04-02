@@ -8,20 +8,20 @@
 ### Technology stack
 1. Swift
 * Swift is an open-source programming language created by Apple for building apps for Apple devices, including iOS, Mac, Apple TV, and Apple Watch.
->  Read more:
+> * Read more:
 > * https://developer.apple.com/swift/#:~:text=Swift%20is%20a%20powerful%20and,software%20that%20runs%20lightning%2Dfast.
-> Documentation:
+> * Documentation:
 > * https://www.swift.org/documentation/
 2. Vapor
 * Vapor is an open source web framework written in Swift. It can be used to create RESTful APIs, web apps, and real-time applications using WebSockets. In addition to the core framework, Vapor provides an ORM, a templating language, and packages to facilitate user authentication and authorization.[4]
-> Read more: 
+> * Read more: 
 > * https://en.wikipedia.org/wiki/Vapor_(web_framework)
-> Vapor Documentation: 
+> * Vapor Documentation: 
 > * https://docs.vapor.codes/
 3. Fluent:
 * Fluent is an ORM framework for Swift. It takes advantage of Swift's strong type system to provide an easy-to-use interface for your database. Using Fluent centers around the creation of model types which represent data structures in your database. These models are then used to perform create, read, update, and delete operations instead of writing raw queries.
 > * Documentation:
-> https://docs.vapor.codes/fluent/overview/
+> * https://docs.vapor.codes/fluent/overview/
 
 ### Code Organization
 1. 
