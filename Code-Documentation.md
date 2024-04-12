@@ -27,3 +27,32 @@
 1. 
 
 <img width="635" alt="Screenshot 2024-04-02 at 4 41 25 PM" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/8b19c8a4-0ba0-4eeb-9557-3bcc052a6bc9">
+
+### Key Components
+* The shuttle tracker has the following controllers:
+* Analytics: 
+1. Responsible for calculating the average number of users per bus at any given moment
+2. userIDs returns all the the unique IDs based on the shuttle
+3. BusAvg calculates the avg number of people boarded on a shuttle
+* AnalyticsEntries
+1. Registers routes on the index path of its provided routes builder
+2. Saves the analytics of e
+* AnalyticsEntry
+1. Registers routes for managing individual analytics entries.
+2. Returns all the entries
+* AndroidRedirects
+1. Registers routes for redirects to the Android app
+2. Redirects user to shuttle app on the android store
+* Announcement 
+1. Registers routes for managing individual announcements.
+2. Read() receives all the announcements by ID
+3. Delete deletes the announcement based on announcementID
+* Announcements
+1. Structure that registers routes for managing individual announcements.
+2. Returns all announcements based on the ID
+3. Deletes the particular announcement based on ID
+* Bus
+1. A structure that registers routes for managing individual shuttle buses.
+2. Returns all shuttle locations
+3. Updates shuttle location
+4. Updates when a shuttle is boarded and left
