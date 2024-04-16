@@ -56,3 +56,13 @@
 2. Returns all shuttle locations
 3. Updates shuttle location
 4. Updates when a shuttle is boarded and left
+
+### Indepth Example
+<img width="909" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/192ff9d0-f0c8-4a62-a4a7-3dbb9d6dcb03">
+<img width="277" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/868491b5-bdc9-499c-a7c4-37ec03813cfb">
+<img width="377" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/35cc4878-a09d-4e58-ba13-e97e12594137">
+<img width="566" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/7e20191e-5ee8-451b-9ed9-0e20b4f65c4b">
+<img width="465" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/d74bcdcb-64ae-4fac-a9e5-10e795a9a9fd">
+<img width="572" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/06ab1b1f-6787-4723-a1d6-ba7753f866ee">
+
+
