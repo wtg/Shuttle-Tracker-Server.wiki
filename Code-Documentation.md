@@ -2,9 +2,14 @@
 1. Architecture
 ### Architecture Pattern
 1. Model
+* The Model corresponds to the structure of the data stored in the database. It defines the type of data stored within the database. The model corresponds with the Controller and Database Component.
 2. Controller
+* Controllers act as an interface with the Model component to process all the business logic and incoming requests, manipulate data using the Model component and interact with the Views to render the final output.
 3. Migrations
+* Migrations are a way of versioning the database schema and managing its evolution over time. 
 4. Jobs
+* Jobs, refer to operations or tasks that are executed outside the main flow of a web application, usually asynchronously
+* Examples - sending emails, processing files, scheduling tasks
 ### Technology stack
 1. Swift
 * Swift is an open-source programming language created by Apple for building apps for Apple devices, including iOS, Mac, Apple TV, and Apple Watch.
