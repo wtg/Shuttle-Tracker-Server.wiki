@@ -33,6 +33,8 @@
 
 ### Code Organization
 1. 
+<img width="191" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/146465e7-354d-46c1-8d79-9a869e32fd1d">
+
 
 <img width="635" alt="Screenshot 2024-04-02 at 4 41 25 PM" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/8b19c8a4-0ba0-4eeb-9557-3bcc052a6bc9">
 
