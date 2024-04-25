@@ -75,4 +75,64 @@
 <img width="465" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/d74bcdcb-64ae-4fac-a9e5-10e795a9a9fd">
 <img width="572" alt="image" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/06ab1b1f-6787-4723-a1d6-ba7753f866ee">
 
+## API Endpoints
+* Analytics:
+> Endpoints:
+> Parameters:
+> Responses:
+
+* AnalyticsEntries
+> Endpoints:
+> Parameters:
+> Responses:
+
+* AnalyticsEntry
+> Endpoints:
+> Parameters:
+> Responses:
+
+* AndroidRedirects
+> Endpoints:
+> Parameters:
+> Responses:
+
+* Announcement 
+> Endpoints:
+> Parameters:
+> Responses:
+
+* Announcements
+> Endpoints:
+> Parameters:
+> Responses:
+
+* Bus
+> Endpoints:
+> Parameters:
+> Responses:
+
+* Buses
+> Endpoints:
+> Parameters:
+> Responses:
+
+* DataFeed
+> Endpoints:
+> Parameters:
+> Responses:
+
+* Log
+> Endpoints:
+> Parameters:
+> Responses:
+
+* Logs
+> Endpoints:
+> Parameters:
+> Responses:
+
+* Milestone
+> Endpoints:
+> Parameters:
+> Responses:
 
