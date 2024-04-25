@@ -37,6 +37,7 @@
 
 
 <img width="635" alt="Screenshot 2024-04-02 at 4 41 25 PM" src="https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/8b19c8a4-0ba0-4eeb-9557-3bcc052a6bc9">
+* It is a common practice to organize code into specific folders based on functionality. This practice promotes organization and consistency making it easier it navigate through especially when the codebase is large and has multiple components. In shuttle tracker, the code is divided into controllers, jobs, migrations and models.
 
 ### Key Components
 * The shuttle tracker has the following controllers:
