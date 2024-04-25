@@ -18,7 +18,7 @@
 > https://developer.apple.com/swift/#:~:text=Swift%20is%20a%20powerful%20and,software%20that%20runs%20lightning%2Dfast.
 * Documentation:
 > https://www.swift.org/documentation/
-![image](https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/83792938-a79d-4def-8741-d28a064715ca)
+![image width="635"](https://github.com/wtg/Shuttle-Tracker-Server/assets/85595599/83792938-a79d-4def-8741-d28a064715ca)
 2. Vapor
 * Vapor is an open source web framework written in Swift. It can be used to create RESTful APIs, web apps, and real-time applications using WebSockets. In addition to the core framework, Vapor provides an ORM, a templating language, and packages to facilitate user authentication and authorization.[4]
 * Read more: 
